@@ -1,0 +1,239 @@
+﻿@using ARC.PIForm.Model.Entities
+@model CandidateWriteupEntity
+@{
+    ViewBag.Title = "_CadidateWriteUpForm";
+    Layout = null;
+}
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/Scripts/CustomJs/PIF-References.js"></script>
+
+<style>
+    .headerStyle {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .content-sub-heading {
+        font-size: 18px;
+    }
+
+    .labelStyle {
+        text-align: left !important;
+        padding-left: 0;
+    }
+
+    .rowLeftPadding {
+        padding-left: 16px !important;
+    }
+
+    .padd0 {
+        padding: 0 !important;
+    }
+    .datepicker:hover{
+        cursor:not-allowed !important;
+    }
+    .datepickerDisabled {
+        background-image: url(/Images/Calender.png);
+        background-repeat: no-repeat;
+        background-size: 24px 27px;
+        background-position: right;
+    }
+</style>
+
+<div class="modal-dialog" role="document" style="width: 65%;">
+    <div class="modal-content" id="education-details-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="eduction-poup-title">@ViewBag.ModalTitle</h4>
+        </div>
+        @using (Html.BeginForm("CreateWriteupForm", "DocumentDetails", FormMethod.Post, new { @class = "form-horizontal" ,@id="WriteUpForm"}))
+        {
+            @Html.HiddenFor(m=>m.CandidateWriteUpFormId)
+            @Html.HiddenFor(m=>m.CandidateId)
+            <div class="modal-body">
+                <div class="row">
+                    <div id="errMsgWriteUp" style="display: none; text-align: center; font-size: 14px; color: red; padding-bottom: 7px;"></div>
+                    <div class="col-md-12 headerStyle">Kindly answer the following questionnaire to help us understand you better.</div><br />
+                    <p class="col-md-12">
+                        The following information will let us know more about you, not only as an invaluable part of the emids family, but also as a unique individual. Kindly take the time to fill out this questionnaire. We would love it if you wholeheartedly share more! You can even make up your own questions or simply scribble away!
+                    </p>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="control-label">Your Name</label>
+                        @Html.TextBoxFor(m => m.CandidateName, new { @class = "form-control", @disabled = "disabled" ,@id="CandidateName"})
+                        @Html.ValidationMessageFor(m => m.CandidateName)
+                        @Html.HiddenFor(m => m.CandidateName)
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label">Date of Birth</label>
+                        @Html.TextBoxFor(m => m.DateOfBirth, "{0:MM/dd/yyyy}", new { @class = "form-control durationOfAssociationManagerFromDate datepickerDisabled", @disabled = "disabled", id = "CandidateDob"})
+                        @Html.ValidationMessageFor(m => m.DateOfBirth)
+                        @Html.HiddenFor(m => m.DateOfBirth)
+                    </div>
+                </div>
+                <div class="row">
+                    <p class="col-md-12 content-sub-heading">First, let’s get the mundane out of the way!</p>
+                    <div class="col-md-12">
+                        <div class="row rowLeftPadding">
+                            <label class="control-label labelStyle required col-md-7">1. Designation at emids:</label>
+                            <div class="col-md-5">
+                                @Html.TextBoxFor(m => m.Designation, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Designation)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="row rowLeftPadding">
+                            <label class="control-label labelStyle required col-md-7">2. Please explain your work profile and responsibilities at emids in a couple of lines:</label>
+                            <div class="col-md-5">
+                                @Html.TextAreaFor(m => m.WorkProfile, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.WorkProfile)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="row rowLeftPadding">
+                            <label class="control-label labelStyle col-md-7">3. Educational Qualifications:</label>
+                            <div class="col-md-5">
+                                @Html.TextAreaFor(m => m.EducationalQualification, new { @class = "form-control", @disabled = "disabled", @id = "EducationalQualification" })
+                                @Html.ValidationMessageFor(m => m.EducationalQualification)
+                                @Html.HiddenFor(m => m.EducationalQualification)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="row rowLeftPadding">
+                            <label class="control-label labelStyle required col-md-7">4. Prior Professional Experience:</label>
+                            <div class="col-md-5">
+                                @Html.TextAreaFor(m => m.ProfessionalExperience, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.ProfessionalExperience)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 content-sub-heading">Now for some fun questions that will help us learn more about you as a person!</div>
+                    <div class="row" style="margin-right:0px;">
+                        <div class="col-md-12">
+                            <div class="col-md-12">
+                                <label class="control-label labelStyle required col-md-11">1. Name some people who inspire you. It could be Bill Gates, your favourite band, a movie star or even your neighbourhood chaiwallah. Whether it is a quote of theirs or the way they live their lives, tell us more!</label>
+                            </div>
+                            <div class="col-md-12" style="padding-right:0;">
+                                <div class="col-md-6 padd0">
+                                    <label class="control-label required">Name(s)</label>
+                                    @Html.TextAreaFor(m => m.InspirationNames, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(m => m.InspirationNames)
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="control-label required" style=" padding-right: 1px;">Why</label>
+                                    @Html.TextAreaFor(m => m.ReasonForGetInspired, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(m => m.ReasonForGetInspired)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="control-label labelStyle required">2. How do you prefer to use your free time? It could be anything from locking yourself in for a prolonged siesta or getting all your friends out of bed and heading out to that new place in town!</label>
+                        <div class="row">
+                            <div class="col-md-12">
+                                @Html.TextAreaFor(m => m.FreeTimePreferences, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.FreeTimePreferences)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="control-label labelStyle required">3. What is the wildest thing you have ever done? The craziest of adventure sports for that adrenaline rush or simply bunking your lectures in college! Tell us all!</label>
+                        <div class="row">
+                            <div class="col-md-12">
+                                @Html.TextAreaFor(m => m.WildestThing, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.WildestThing)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="control-label labelStyle required">4. Share with us your ultimate dream in life! Vrooming on the highways of Europe on your superbike or inspiring others and changing lives. It could be anything under the sun, or beyond it!</label>
+                        <div class="row">
+                            <div class="col-md-12">
+                                @Html.TextAreaFor(m => m.UltimateDreamInLife, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.UltimateDreamInLife)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="control-label labelStyle required">5. Tell us more about your family! How many members, what they mean to you and so on. Hey, tell us everything!</label>
+                        <div class="row">
+                            <div class="col-md-12">
+                                @Html.TextAreaFor(m => m.AboutFamily, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.AboutFamily)
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-submit" id="btnSaveWriteUp">Save</button>
+                <button type="button" class="btn btn-nav" data-dismiss="modal">Cancel</button>
+            </div>
+        }
+
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        //$(".datepicker").css("background-color", "#ffff !important");
+    });
+    function validateWriteupForm() {
+        var validForm = true;
+        var candidateName = $("#CandidateName").val();
+        var candidateDob = $("#CandidateDob").val();
+        var educationalQualification = $("#EducationalQualification").val();
+        if(candidateName == "" || candidateDob == "" || educationalQualification == ""){
+            validForm = false;
+        }
+        return validForm;
+    }
+    $(document).off("click", "#btnSaveWriteUp").on("click", "#btnSaveWriteUp", function () {
+        debugger
+        var isValid = validateWriteupForm();
+        var validate = $("#WriteUpForm").valid();
+        var educationalQualification = $("#EducationalQualification").val();
+        var candidateName = $("#CandidateName").val();
+        var candidateDob = $("#CandidateDob").val();
+        if (isValid && validate) {
+            $("#btnSaveWriteUp").attr("disabled", true);
+            //$("#WriteUpForm").submit();
+            var formdata = new FormData($("#WriteUpForm").get(0));
+            $.ajax({
+                url: "/DocumentDetails/CreateWriteupForm",
+                type: 'POST',
+                cache: false,
+                contentType: false,
+                processData: false,
+                //dataType: "json",
+                data: formdata,
+                crossDomain: true,
+                success: function (success) {
+                    $("#WriteUpForm-modal").modal("hide");
+                    $("#SaveWriteUpModal").modal("show");
+                },
+                error: function (xhr, status) {
+                }
+            });
+        } else if (!isValid) {
+            if (educationalQualification == "")
+                $("#errMsgWriteUp").text("Please fill education details first");
+            else if (candidateName == "" || candidateDob == "")
+                $("#errMsgWriteUp").text("Please fill personal details first");
+            $("#errMsgWriteUp").show();
+            setTimeout(function () {
+                $("#errMsgWriteUp").hide('blind', {}, 500)
+            }, 5000);
+        }
+    });
+    //$(".datepicker").css("background-color", "#ffff !important");
+
+</script>

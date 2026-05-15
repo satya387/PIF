@@ -1,0 +1,143 @@
+﻿@model ARC.PIForm.Model.Entities.AdditionalDetailsEntity
+@{
+    ViewBag.Title = "Additional Details Form";
+}
+
+@using (Html.BeginForm("Create", "AdditionalDetails",FormMethod.Post, new { @id = "frmAdditionalDetails" }))
+{
+    <input id="nagvigateUrl" name="nagvigateUrl" type="hidden" />
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-heading">ADDITIONAL DETAILS</p>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                @Html.HiddenFor(model => model.AdditionalDetailsEntityId)
+                @{ var travelList = new SelectList(new List<SelectListItem>
+                               {
+                                   new SelectListItem {Text = "Short Term", Value = "Short Term"},
+                                   new SelectListItem {Text = "Long Term", Value = "Long Term"}
+                               }, "Value", "Text", "Long Term"); }
+                <table style="width: 100%;" id="tblAdditionalDetails">
+                    <tr>
+                        <td width="40%">Have you been denied Visa to any country? <br /> If yes, please provide details</td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.VisaDenial, 1, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left:3px; position: absolute;">Yes</span></td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.VisaDenial, 0, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">No</span></td>
+                        @if (Convert.ToString(Session["Location1"]) != "India")
+                        {
+                            <td width="15%">@Html.RadioButtonFor(model => model.VisaDenial, 2, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">Prefer not to respond</span></td>
+                        }
+                        <td width="30%">
+                            @Html.TextBoxFor(model => model.VisaDenialDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.VisaDenialDetails)
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="40%">
+                            Have you worked on overseas assignment? <br />
+                            If Yes, provide details on countries visited and type of Visas held
+                        </td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.OverseasAssignment, 1, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left:3px; position: absolute;">Yes</span></td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.OverseasAssignment, 0, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">No</span></td>
+                        @if (Convert.ToString(Session["Location1"]) != "India")
+                        {
+                            <td width="15%">@Html.RadioButtonFor(model => model.OverseasAssignment, 2, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">Prefer not to respond</span></td>
+                        }
+                        <td width="30%">
+                            @Html.TextBoxFor(model => model.OverseasAssignmentDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.OverseasAssignmentDetails)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="40%">
+                            Do you have any relative/friend employed at eMids? <br />
+                            If Yes, his/her name along with division/location.
+                        </td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.EmidsFriendsRelatives, 1, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left:3px; position: absolute;">Yes</span></td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.EmidsFriendsRelatives, 0, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">No</span></td>
+                        @if (Convert.ToString(Session["Location1"]) != "India")
+                        {
+                            <td width="15%">@Html.RadioButtonFor(model => model.EmidsFriendsRelatives, 2, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">Prefer not to respond</span></td>
+                        }
+                        <td width="30%">
+                            @Html.TextBoxFor(model => model.EmidsFriendsRelativesDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.EmidsFriendsRelativesDetails)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="40%">
+                            Have you suffered from any illness/surgery/accident in the last five years?  <br />
+                            If Yes, provide illness/surgery/accident details.
+                        </td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.Illness, 1, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left:3px; position: absolute;">Yes</span></td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.Illness, 0, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">No</span></td>
+                        @if (Convert.ToString(Session["Location1"]) != "India")
+                        {
+                            <td width="15%">@Html.RadioButtonFor(model => model.Illness, 2, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">Prefer not to respond</span></td>
+                        }
+                        <td width="30%">
+                            @Html.TextBoxFor(model => model.IllnessDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.IllnessDetails)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="40%">
+                            Have you ever been arrested, prosecuted or convicted for any criminal offense, other than minor traffic offenses?   <br />
+                            If Yes, furnish details including type of offense and conviction.
+                        </td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.Prosecution, 1, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left:3px; position: absolute;">Yes</span></td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.Prosecution, 0, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">No</span></td>
+                        @if (Convert.ToString(Session["Location1"]) != "India")
+                        {
+                            <td width="15%">@Html.RadioButtonFor(model => model.Prosecution, 2, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">Prefer not to respond</span></td>
+                        }
+                        <td width="30%">
+                            @Html.TextBoxFor(model => model.ProsecutionDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.ProsecutionDetails)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="40%">
+                            Are you willing to travel abroad? <br />
+                            If No, specify the reason.
+                        </td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.TravelAbroad, 1, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left:3px; position: absolute;">Yes</span></td>
+                        <td width="10%">@Html.RadioButtonFor(model => model.TravelAbroad, 0, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">No</span></td>
+                          @if (Convert.ToString(Session["Location1"]) != "India")
+                        {
+                            <td width="15%">@Html.RadioButtonFor(model => model.TravelAbroad, 2, new { @class = "rbAdditionDetails" }) <span style="padding-top: 2px; padding-left: 3px; position: absolute;">Prefer not to respond</span></td>
+                        }
+                        <td width="30%">
+                            @Html.TextBoxFor(model => model.TravelAbroadDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.TravelAbroadDetails)
+                            @Html.DropDownListFor(model => model.TravelAbroadDuration, travelList,new { @class = "form-control" }) 
+                            @Html.ValidationMessageFor(model=>model.TravelAbroadDuration)                      
+                        </td>
+                    </tr>
+                    @*<tr>
+                        <td>
+                            If Yes, Select the option:
+                        </td>
+                        <td colspan="2" style="width: 100px; text-align: center">@Html.DropDownListFor(model => model.TravelAbroadDuration, travelList, new { @class = "form-control" })</td>
+                        <td></td>
+                    </tr>*@
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="content-box">
+        <div class="row">
+            <div class="col-md-6">
+                <input type="submit" value="Save" name="btnClick" class="btn btn-submit" />
+            </div>
+            <div class="col-md-6" style="text-align:right">
+                <input type="submit" value="Previous" name="btnClick" class="btn btn-nav" id="btnNavPrevious" />
+                <input type="submit" value="Next" name="btnClick" class="btn btn-nav" id="btnNavNext" />
+            </div>
+        </div>
+    </div>
+}
+@section scripts{
+    <script src="~/Scripts/CustomJs/PIF-AdditionalDetails.js"></script>
+}

@@ -1,0 +1,384 @@
+﻿@using ARC.PIForm.Model.Entities
+@model PersonalInformationEntity
+
+@{
+    ViewBag.Title = "Personal Information Form";
+}
+
+<style>
+    .allPersonalDetailsDate {
+        background-color: #eeeeee !important;
+    }
+</style>
+@*@if (Session["CandidateRejectedComments"] != "")
+    {
+        <div class="alignleft">
+            <img src="~/Images/rejected-comments.png" title="Rejected Comments: @Session["CandidateRejectedComments"]" class="rejected-comments" />
+        </div>
+    }*@
+@using (Html.BeginForm("Create", "Piform3", FormMethod.Post, new { @id = "frmPIForm" }))
+{
+    var educations = (List<ARC.PIForm.Model.Entities.EducationMaster>)ViewBag.educationList;
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-heading">Personal Details</p>
+        </div>
+        <input id="nagvigateUrl" name="nagvigateUrl" type="hidden" />
+
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">Prefix</label>
+
+                    @{var prefixList = new SelectList(new List<SelectListItem>
+                                                            {
+                            new SelectListItem{ Text="Mr", Value = "Mr"},
+                            new SelectListItem{ Text="Miss", Value = "Miss" },
+                            new SelectListItem{ Text="Mrs", Value = "Mrs" }
+                            }, "Value", "Text");
+                    }
+
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.DropDownListFor(model => model.Prefix, prefixList, "Select", new { @class = "form-control basicMandatoryField allPersonalDetails" })
+
+                        @Html.ValidationMessageFor(model => model.Prefix)
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(model => model.Prefix, prefixList, "Select", new { @class = "form-control basicMandatoryField allPersonalDetails" })
+
+                        @Html.ValidationMessageFor(model => model.Prefix)
+                    }
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">First Name</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.FirstName, new { @title = "Please update your first name as per any authorized Govt. ID Proof", @class = "form-control allPersonalDetails", @readonly = "readonly" })
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.FirstName, new { @title = "Please update your first name as per any authorized Govt. ID Proof", @class = "form-control allPersonalDetails" })
+
+                        @Html.ValidationMessageFor(model => model.FirstName)
+                    }
+                    @*<label class="control-label required">First Name</label>
+                        @Html.TextBoxFor(model => model.FirstName, new { @title = "Please update your first name as per any authorized Govt. ID Proof", @class = "form-control basicMandatoryField allPersonalDetails" })
+                        @Html.ValidationMessageFor(model => model.FirstName)*@
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Middle Name</label>
+                    @Html.TextBoxFor(model => model.MiddleName, new { @title = "Please update your middle name as per any authorized Govt. ID Proof", @class = "form-control optionaldetails", @data_val = false })
+                    @Html.ValidationMessageFor(model => model.MiddleName)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Last Name</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.LastName, new { @title = "Please update your last name as per any authorized Govt. ID Proof", @class = "form-control basicMandatoryField allPersonalDetails", @readonly = "readonly" })
+
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.LastName, new { @title = "Please update your last name as per any authorized Govt. ID Proof", @class = "form-control basicMandatoryField allPersonalDetails" })
+                        @Html.ValidationMessageFor(model => model.LastName)
+                    }
+                    @*@Html.TextBoxFor(model => model.LastName, new { @title = "Please update your last name as per any authorized Govt. ID Proof", @class = "form-control basicMandatoryField allPersonalDetails" })
+                        @Html.ValidationMessageFor(model => model.LastName)*@
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label">Place of Birth (City/Town)</label>
+                    @*@{ Html.EnableClientValidation(Model.IsBGV && !Model.PersonalInformation); }*@
+                    @Html.TextBoxFor(model => model.PlaceOfBirth, new { @class = "form-control allPersonalDetails nonBasicMandatoryField" })
+                    @Html.ValidationMessageFor(model => model.PlaceOfBirth)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Gender</label>
+                    @{ var selectList = new SelectList(new List<SelectListItem>
+                                                                                                                                                                                    {
+                                                                                new SelectListItem {Text = "Male", Value = "Male"},
+                                                                                new SelectListItem {Text = "Female", Value = "Female"}
+                                                                    }, "Value", "Text");
+                    }
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.DropDownListFor(model => model.Gender, selectList, "Select", new { @class = "form-control basicMandatoryField allPersonalDetails" })
+                        @Html.ValidationMessageFor(model => model.Gender)
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(model => model.Gender, selectList, "Select", new { @class = "form-control basicMandatoryField allPersonalDetails" })
+                        @Html.ValidationMessageFor(model => model.Gender)
+                    }
+
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Marital Status</label>
+                    @{
+                        var martialStatusList = new SelectList(new List<SelectListItem>
+                                                                                    {
+                                                                                new SelectListItem {Text = "Single", Value = "Single"},
+                                                                                new SelectListItem {Text = "Married", Value = "Married"}
+                                                                    }, "Value", "Text");
+                    }
+
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.DropDownListFor(model => model.MaritalStatus, martialStatusList, "Select", new { id = "ddlMaritalStatus", @class = "form-control allPersonalDetails nonBasicMandatoryField", @data_val = false })
+                        @Html.ValidationMessageFor(model => model.MaritalStatus)
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(model => model.MaritalStatus, martialStatusList, "Select", new { id = "ddlMaritalStatus", @class = "form-control allPersonalDetails nonBasicMandatoryField", @data_val = false })
+                        @Html.ValidationMessageFor(model => model.MaritalStatus)
+                    }
+
+
+                </div>
+                @*<div class="col-md-3 dependents">
+                        <label class="control-label ">Anniversary</label>
+                        @Html.TextBoxFor(model => model.AnniversaryDate, "{0:MM/dd/yyyy}", new { @class = "datepicker weddingAnneversaryDate form-control allPersonalAnniversary", @id = "txtAnniversary" })
+                        @Html.ValidationMessageFor(model => model.AnniversaryDate)
+                    </div>*@
+                <div class="col-md-3">
+                    <label class="control-label required">Date of Birth</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.BirthDate, "{0:MM/dd/yyyy}", new { @class = "datepicker minimumage form-control basicMandatoryField allPersonalDetails allPersonalDetailsDate", id = "txtDateOfBirth", @title = "Date of birth should be as per the document", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.BirthDate)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.BirthDate, "{0:MM/dd/yyyy}", new { @class = "datepicker minimumage form-control basicMandatoryField allPersonalDetails", id = "txtDateOfBirth", @title = "Date of birth should be as per the document", })
+                        @Html.ValidationMessageFor(model => model.BirthDate)
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label">Nationality</label>
+                    @Html.TextBoxFor(model => model.Nationality_Phi, new { @class = "form-control optionaldetails", @data_val = false })
+                    @Html.ValidationMessageFor(model => model.Nationality_Phi)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Citizenship</label>
+                    @Html.TextBoxFor(model => model.Citizenship, new { @class = "form-control optionaldetails", @data_val = false })
+                    @Html.ValidationMessageFor(model => model.Citizenship)
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-heading">Government ID's</p>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="control-label">SSN (for US employees)</label>
+                @Html.TextBoxFor(model => model.SSN_Phi, new { @class = "form-control optionaldetails", @data_val = false })
+                @Html.ValidationMessageFor(model => model.SSN_Phi)
+            </div>
+            <div class="col-md-3">
+                <label class="control-label">Social Security System</label>
+                @Html.TextBoxFor(model => model.SocialSecuritySystem, new { @class = "form-control optionaldetails", @data_val = false })
+                @Html.ValidationMessageFor(model => model.SocialSecuritySystem)
+            </div>
+            <div class="col-md-3">
+                <label class="control-label">Philhealth Number</label>
+                @Html.TextBoxFor(model => model.PhilhealthNumber, new { @class = "form-control optionaldetails", @data_val = false })
+                @Html.ValidationMessageFor(model => model.PhilhealthNumber)
+            </div>
+            <div class="col-md-3">
+                <label class="control-label">Pag-ibig Number</label>
+                @Html.TextBoxFor(model => model.Pag_ibigNumber, new { @class = "form-control optionaldetails", @data_val = false })
+                @Html.ValidationMessageFor(model => model.Pag_ibigNumber)
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="control-label">Tax Identification Number</label>
+                @Html.TextBoxFor(model => model.TaxIdentificationNumber, new { @class = "form-control optionaldetails", @data_val = false })
+                @Html.ValidationMessageFor(model => model.TaxIdentificationNumber)
+            </div>
+        </div>
+    </div>
+    <div class="content-box">
+        <div class="row">
+            <div class="col-md-6">
+                <input type="button" value="Save" name="btnClick" class="btn btn-submit btnPIF3Submit" id="btnNavbSave" isSave="true" />
+            </div>
+            <div class="col-md-6" style="text-align: right">
+                <input type="button" value="Next" name="btnClick" class="btn btn-nav btnPIF3Submit" id="btnNavNext" />
+            </div>
+        </div>
+    </div>
+    <!-- visa details delete confirm popup-->
+    <div class="modal fade" tabindex="-1" role="dialog" id="visadetails-delete-confirm" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="actionHeader">Confirm</h4>
+                </div>
+                <div class="modal-body" style="font-size:14px">
+                    Are you sure want to delete visa details?
+                </div>
+                <div class="modal-footer">
+                    <div>
+                        <button type="button" class="btn btn-primary" id="btnDeleteVisaDetails" visaid="" data-dismiss="modal">Delete</button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- visa details delete success popup-->
+    <div class="modal fade" tabindex="-1" role="dialog" id="visa-response-message-modal" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Message</h4>
+                </div>
+                <div class="modal-body">
+                    <p> Deleted successfully. </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pertial save popup-->
+    <div class="modal fade" tabindex="-1" role="dialog" id="partialSaveModal" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Message</h4>
+                </div>
+                <div class="modal-body">
+                    <p> Record saved successfully. </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script>
+    debugger;
+    //$(function(){
+    //    // DOM Ready - do your stuff
+
+    //});
+
+    //$(document).ready(function(){
+
+    //})
+    var personalDetails
+    var familyDetails
+    var passportDetails
+    var visaDetails
+    var isBGV
+    var currentAddress
+    document.addEventListener('DOMContentLoaded', function() {
+        // ...
+        debugger;
+         personalDetails =   @Html.Raw(Json.Encode(Model.PersonalInformation));
+         familyDetails   =   @Html.Raw(Json.Encode(Model.FamilyDetails));
+         passportDetails =   @Html.Raw(Json.Encode(Model.PassportDetails));
+         visaDetails     =   @Html.Raw(Json.Encode(Model.VisaDetailss));
+         isBGV =   @Html.Raw(Json.Encode(Model.IsBGV));
+        currentAddress   =   @Html.Raw(Json.Encode(Model.CurrentPhotoId));
+
+        //if(!isBGV){
+        //    //In OnBoarding
+
+        //    //Step 1:
+        //    //remove validation for Non-Basic Mandatory fields
+        //    //$('.nonBasicMandatoryField').rules("remove","required");
+        //    //$('.nonBasicMandatoryField').rules("remove","required");
+
+
+        //    //Step 2:
+        //    //section wise disabling
+        //    SectionWiseDisable()
+        //}
+        //else{
+        //    //In BGV
+
+        //    //Step 1:
+        //    //Disabling all Basic Mandatory fields
+        //    makeItSeemDisabled('basicMandatoryField')
+
+        //    //step 2:
+        //    //Add * to nonbasic Mandatory fields
+        //    $('.nonBasicMandatoryField').prev('label').addClass('required')
+
+        //    //Step 3:
+        //    //section wise disabling
+        //    SectionWiseDisable()
+
+        //}
+    });
+
+
+    function SectionWiseDisable(){
+        if(personalDetails){
+            makeItSeemDisabled('allPersonalDetails')
+        }
+
+        if(familyDetails){
+            makeItSeemDisabled('allFamilyDetails')
+        }
+
+        if(passportDetails){
+            makeItSeemDisabled('allPassportDetails')
+        }
+
+        if(visaDetails){
+            makeItSeemDisabled('allVisaDetails')
+        }
+        if (currentAddress) {
+            makeItSeemDisabled('allCurrentAddress')
+        }
+    }
+
+    function makeItSeemDisabled(className){
+        debugger
+        $('.'+className).css("background-color", "#eeeeee")
+        $('.'+className).attr('readonly',true)
+        $('.'+className).css('pointer-events','none');
+        $('.'+className).attr('tabindex','-1')
+
+
+        //$('.'+className).css('background-color','#EFEFED !important');
+        ////$('.'+className).css("cursor", "no-drop");//not working
+        //var x = document.getElementsByClassName('.'+className);
+        //for(var i=0;i<x.length;i++){
+        //    x[i].style.cursor="no-drop"
+        //}
+
+    }
+
+</script>
+
+@section scripts{
+    <script src="~/Scripts/CustomJs/PIF-PersonalInformation.js"></script>
+    <script src="~/Scripts/jquery.loading.min.js"></script>
+    <link href="~/Content/loading.min.css" rel="stylesheet" />
+}
+

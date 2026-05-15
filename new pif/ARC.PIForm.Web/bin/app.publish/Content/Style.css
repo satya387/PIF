@@ -1,0 +1,500 @@
+﻿body {
+    margin: 0;
+    font-family: calibri;
+    background-color: #efefef;
+    overflow-y: scroll;
+    /*font-family: 'Roboto', calibri !important;*/
+}
+
+    body.modal-open {
+        overflow: hidden;
+    }
+
+h1 {
+    color: #0D0359;
+    font-size: 24px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.header {
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    height: 70px;
+}
+
+.left-sidemenu {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 20%;
+    height: 100%;
+    background-color: #0D0359;
+}
+
+.content {
+    height: 100%;
+    padding-left: 20%;
+    margin-top: 70px;
+}
+
+.row {
+    padding-bottom: 10px;
+}
+
+label {
+    margin-bottom: 0px;
+}
+
+.logo {
+    height: 70px;
+    width: 20%;
+    float: left;
+    /*background: #000 url("/Images/Emids_Logo.svg") no-repeat !important;*/
+    background-color: #0D0359;
+}
+
+.logo-transparent {
+    height: 69px;
+    width: 15%;
+    float: left;
+    background: white url("/Images/Emidslogo.svg") no-repeat center center !important;
+    /*background: white url("/Images/emids logo - transperant bg.png") no-repeat center center !important;*/
+    background-color: white;
+    margin-left: 5px;
+}
+
+.header-content {
+    height: 70px;
+    text-align: right;
+    border-bottom: 1px solid #a59d9d;
+}
+
+.title {
+    padding: 20px 20px 0px 25px;
+}
+
+.title-img {
+    padding: 20px 20px 25px 0;
+    float: right;
+}
+
+.left-sidemenu ul {
+    padding: 0;
+}
+
+    .left-sidemenu ul li {
+        cursor: pointer;
+        padding: 10px 10px;
+        list-style-type: none;
+        border-bottom: 1px solid #012A75;
+    }
+
+        .left-sidemenu ul li a {
+            color: white;
+            display: block;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .left-sidemenu ul li:hover {
+            background-color: #0FE4BD;
+        }
+
+        .left-sidemenu ul li.active {
+            background-color: #0FE4BD;
+        }
+
+.field-validation-error {
+    color: red;
+}
+
+.content-box {
+    background-color: white;
+    padding: 10px 10px 10px 15px;
+    margin: 20px 25px;
+    border-radius: 1px;
+    float: left;
+    width: 94%;
+    margin: 25px 25px -15px 25px;
+}
+
+.label {
+    color: #7f7f7f;
+    padding-top: 10px;
+}
+
+.form-control {
+    border-radius: 0;
+    height: 28px;
+    padding: 0px 6px;
+}
+
+.classAddEducation, .classAddEducation:hover {
+    background-color: #3276b1 !important;
+    border-color: #285e8e !important;
+    color: white !important;
+    min-width: 0px !important;
+}
+
+
+.deleteEducation, .deleteEducation:hover {
+    background-color: #d9534f;
+    border-color: #d43f3a;
+    color: white !important;
+    min-width: 0px !important;
+}
+
+
+
+.datepicker {
+    background-image: url(/Images/Calender.png);
+    background-repeat: no-repeat;
+    background-size: 24px 27px;
+    background-position: right;
+    /*background-color: white !important;*/
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.42857143;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background-image: none;
+    border: 1px solid transparent;
+    min-width: 60px;
+    border-radius: 0px;
+}
+
+.btn-submit, .btn-submit:hover {
+    color: #fff;
+    background-color: #0D0359;
+    border-color: #0D0359;
+}
+
+.btn-nav {
+    color: #000;
+    background-color: #c1c1c1;
+    border-color: #c1c1c1;
+    text-decoration: none;
+}
+
+textarea {
+    resize: none;
+}
+
+.required:after {
+    content: "*";
+    color: red;
+}
+
+.content-heading {
+    color: #0D0359;
+    margin: 0px;
+    font-size: 20px;
+}
+
+.content-sub-heading {
+    color: #0D0359;
+    margin: 0 0 0 0;
+    font-size: 16px;
+}
+
+.ui-datepicker {
+    border-radius: 0px !important;
+}
+
+.modal-body::-webkit-scrollbar, body::-webkit-scrollbar {
+    width: 7px;
+}
+
+/*.modal-body::-webkit-scrollbar-track, body::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+}*/
+
+.modal-body::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {
+    background-color: #0D0359;
+    outline: 1px solid #0D0359;
+    border-radius: 7px;
+}
+
+.hr-line {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+    border: 0 !important;
+    border-top: 1px solid #bdbdbd !important;
+}
+
+.panel-title {
+    color: #015a82;
+    font-size: 14px;
+    float: left;
+    cursor: pointer;
+}
+
+.panel-sub-title {
+    color: #015a82;
+    font-size: 12px;
+    float: left;
+    cursor: pointer;
+}
+
+.modal {
+    overflow: hidden !important;
+}
+
+.modal-body {
+    padding: 15px;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+.modal-content {
+    border-radius: 0;
+}
+
+.modal-footer {
+    margin-top: 0;
+}
+
+.nav-img {
+    height: 25px;
+    width: 25px;
+    margin-right: 10px;
+}
+
+.eductionSection .accordion, .trainingSection .accordion, .employementSection .accordion, .referenceSection .accordion {
+    background-color: white;
+    border-bottom: 1px solid #cacaca;
+    color: #444;
+    padding: 5px 0px;
+    width: 100%;
+    text-align: left;
+    font-size: 16px;
+    transition: 0.4s;
+}
+
+    .eductionSection .accordion.active, button.accordion:hover {
+        background-color: white;
+        border-bottom: 1px solid #cacaca;
+    }
+
+    .trainingSection .accordion.active, button.accordion:hover {
+        background-color: white;
+        border-bottom: 1px solid #cacaca;
+    }
+
+    .employementSection .accordion.active, button.accordion:hover {
+        background-color: white;
+        border-bottom: 1px solid #cacaca;
+    }
+
+    .referenceSection .accordion.active, button.accordion:hover {
+        background-color: white;
+        border-bottom: 1px solid #cacaca;
+    }
+
+    .trainingSection .accordion .panel-title:before, .eductionSection .accordion .panel-title:before, .employementSection .accordion .panel-title:before, .referenceSection .accordion .panel-title:before {
+        content: '\002B';
+        color: #017eb6;
+        font-weight: bold;
+        margin-right: 5px;
+    }
+
+    .trainingSection .accordion .panel-title.active:before, .eductionSection .accordion .panel-title.active:before, .employementSection .accordion .panel-title.active:before, .referenceSection .accordion .panel-title.active:before {
+        content: "\2212";
+    }
+
+.eductionSection .education-panel, .trainingSection .training-panel, .employementSection .employement-panel, .referenceSection .reference-panel {
+    padding-top: 10px;
+    background-color: white;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+}
+
+.no-bottom-padding {
+    padding-bottom: 0px;
+}
+
+.font-14 {
+    font-size: 14px;
+}
+
+.panel-data {
+    margin: 0 0 0px;
+}
+
+.accordian-edit {
+    text-align: right;
+}
+
+.action-btn {
+    text-decoration: none !important;
+}
+
+    .action-btn i {
+        font-size: 14px;
+        padding: 0 3px;
+        color: #015a82;
+    }
+
+a {
+    color: #0D0359;
+}
+
+.data-visadetails td {
+    padding: 10px;
+}
+
+.deleteOtherAddress i {
+    padding-top: 20px;
+    padding-left: 20px;
+}
+
+.additiontable tr {
+    border-bottom: 1px solid #ddd;
+    height: 49px;
+}
+
+#previousemployment-modal .modal-body, #education-modal .modal-body, #training-modal .modal-body {
+    padding: 0px 15px;
+}
+
+#tblAdditionalDetails tr {
+    border-bottom: 2px solid #ececec;
+    height: 50px;
+}
+
+.right-align {
+    text-align: right;
+}
+
+
+.education-panel .row, .training-panel .row, .employement-panel .row, .reference-panel .row {
+    padding-bottom: 5px;
+}
+
+.datepicker:hover {
+    cursor: pointer;
+}
+
+#reviewReferences, #employementsReview, #tblTrainingReview, #educationTableReview, #tblAdditonalReview {
+    margin-bottom: 0;
+}
+
+    #reviewReferences table, #employementsReview table, #tblTrainingReview table, #educationTableReview table, #tblAdditonalReview table {
+        margin-bottom: 0;
+    }
+
+    #reviewReferences th, #employementsReview th, #tblTrainingReview th, #educationTableReview th, #tblAdditonalReview th {
+        padding: 0;
+        text-align: center;
+        vertical-align: middle;
+        background-color: #2f8ab3;
+        color: white;
+    }
+
+    #reviewReferences td, #employementsReview td, #tblTrainingReview td, #educationTableReview td, #tblAdditonalReview td {
+        padding: 5px;
+    }
+
+#divContactDetails .row, #divPersonalDetails .row {
+    padding-bottom: 5px;
+}
+
+#txtOtherCourse {
+    margin-top: 5px;
+}
+
+.alignleft {
+    text-align: left;
+}
+
+.rejected-comments {
+    height: 15px;
+    width: 15px;
+    margin-left: 5px;
+    cursor: pointer;
+    margin-top: -10px;
+}
+
+.text-uppercase {
+    text-transform: uppercase;
+}
+
+#divOtherQualification {
+    display: none;
+    padding-top: 5px;
+}
+
+
+#_loadingText {
+    width: 100%;
+    font-size: 14px;
+    position: absolute;
+    height: 72px;
+    top: 60%;
+    z-index: 99999;
+    text-align: center;
+    color: #fff;
+}
+
+   .landing-container {
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+
+        .landing-content {
+            position: absolute;
+            top: 30%;
+            left: 60%;
+            height: 275px;
+            width: 375px;
+            background-color: rgba(114, 114, 114,0.3);
+            border-radius: 10px;
+            font-size: 18px;
+            padding: 15px;
+        }
+
+        .landing-content-1 {
+            position: absolute;
+            top: 30%;
+            width: 100%;
+            background-color: rgba(114, 114, 114,0.3);
+            font-size: 18px;
+            padding: 15px;
+        }
+
+        .btn-continue {
+            height: 40px;
+            min-width: 130px;
+            border-radius: 25px;
+            border: none;
+            font-size: 22px;
+            color: white;
+            background-color: #0D0359;
+            margin: 15px;
+        }
+
+            .btn-continue:focus {
+                border: none !important;
+                outline: none;
+            }

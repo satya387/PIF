@@ -1,0 +1,53 @@
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.dll
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.pdb
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.dll
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\bin\Debug\Dapper.dll
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.pdb
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\bin\Debug\Dapper.xml
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csprojResolveAssemblyReference.cache
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.dll
+D:\ARC PIF\ARC.PIForm\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.pdb
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.dll
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.pdb
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.dll
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\bin\Debug\Dapper.dll
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.pdb
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\bin\Debug\Dapper.xml
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csprojResolveAssemblyReference.cache
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.dll
+D:\ARC PIF Dev\ARC.PIForm\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.pdb
+D:\ARC PIF Prod\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.dll
+D:\ARC PIF Prod\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.pdb
+D:\ARC PIF Prod\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.dll
+D:\ARC PIF Prod\ARC.PIForm.Data\bin\Debug\Dapper.dll
+D:\ARC PIF Prod\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.pdb
+D:\ARC PIF Prod\ARC.PIForm.Data\bin\Debug\Dapper.xml
+D:\ARC PIF Prod\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csprojResolveAssemblyReference.cache
+D:\ARC PIF Prod\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.dll
+D:\ARC PIF Prod\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.pdb
+D:\PIF QA\new pif\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.dll
+D:\PIF QA\new pif\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.pdb
+D:\PIF QA\new pif\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.dll
+D:\PIF QA\new pif\ARC.PIForm.Data\bin\Debug\Dapper.dll
+D:\PIF QA\new pif\ARC.PIForm.Data\bin\Debug\log4net.dll
+D:\PIF QA\new pif\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.pdb
+D:\PIF QA\new pif\ARC.PIForm.Data\bin\Debug\Dapper.xml
+D:\PIF QA\new pif\ARC.PIForm.Data\bin\Debug\log4net.xml
+D:\PIF QA\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csproj.AssemblyReference.cache
+D:\PIF QA\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csproj.CoreCompileInputs.cache
+D:\PIF QA\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csproj.CopyComplete
+D:\PIF QA\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.dll
+D:\PIF QA\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.pdb
+D:\new pif\new pif\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.dll
+D:\new pif\new pif\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Data.pdb
+D:\new pif\new pif\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.dll
+D:\new pif\new pif\ARC.PIForm.Data\bin\Debug\Dapper.dll
+D:\new pif\new pif\ARC.PIForm.Data\bin\Debug\log4net.dll
+D:\new pif\new pif\ARC.PIForm.Data\bin\Debug\ARC.PIForm.Model.pdb
+D:\new pif\new pif\ARC.PIForm.Data\bin\Debug\Dapper.xml
+D:\new pif\new pif\ARC.PIForm.Data\bin\Debug\log4net.xml
+D:\new pif\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csproj.AssemblyReference.cache
+D:\new pif\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csproj.CoreCompileInputs.cache
+D:\new pif\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.csproj.CopyComplete
+D:\new pif\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.dll
+D:\new pif\new pif\ARC.PIForm.Data\obj\Debug\ARC.PIForm.Data.pdb

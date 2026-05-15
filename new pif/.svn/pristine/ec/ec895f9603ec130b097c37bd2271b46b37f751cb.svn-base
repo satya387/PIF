@@ -1,0 +1,95 @@
+﻿@{
+    Layout = null;
+}
+
+<div class="otherAddress" id="otheraddress-@ViewBag.AddressIndex">
+    <hr class="hr-line" />
+    <div class="row" style="height: 95px;">
+        <div class="form-group">
+            <div class="col-md-3">
+                <input type="hidden" name="OtherAddresses.Index" value="@ViewBag.AddressIndex" />
+                <label class="control-label required">Address</label>
+                <textarea rows="2" style="height: 50px;" cols="60" name="OtherAddresses[@ViewBag.AddressIndex].Address" class="form-control"></textarea>
+                <span class="field-validation-valid" data-valmsg-for="OtherAddresses[@ViewBag.AddressIndex].Address" data-valmsg-replace="true"></span>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label">Landmark</label>
+                <input type="text" name="OtherAddresses[@ViewBag.AddressIndex].Landmark" class="form-control" />
+            </div>
+            <div class="col-md-4 OADuration">
+                <label class="control-label required">Duration</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" name="OtherAddresses[@ViewBag.AddressIndex].FromDate" class="form-control OAStartDate datepicker" placeholder="From Date" />
+                        <span class="field-validation-valid" data-valmsg-for="OtherAddresses[@ViewBag.AddressIndex].FromDate" data-valmsg-replace="true"></span>
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <input type="text" name="OtherAddresses[@ViewBag.AddressIndex].ToDate" class="form-control OAEndDate datepicker" placeholder="To Date" />
+                        <span class="field-validation-valid" data-valmsg-for="OtherAddresses[@ViewBag.AddressIndex].ToDate" data-valmsg-replace="true"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-2">
+                <a href="javascript:void(0)" class="action-btn deleteOtherAddress" title="delete other address" otheraddressid="@ViewBag.AddressIndex">
+                    <i class="glyphicon glyphicon-remove"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="form-group">
+
+            <div class="col-md-3">
+
+                <label class="control-label required">City</label>
+                <input type="text" name="OtherAddresses[@ViewBag.AddressIndex].City" class="form-control" />
+                <span class="field-validation-valid" data-valmsg-for="OtherAddresses[@ViewBag.AddressIndex].City" data-valmsg-replace="true"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label class="control-label required">State</label>
+                @*            @string dropdownName = "OtherAddresses[" + @ViewBag.AddressIndex + "].State";
+                    @Html.DropDownList(dropdownName, new SelectList(@ViewBag.stateList, "Name", "Name"), "Select", new { @class = "form-control" })*@
+                <select class="form-control" name="OtherAddresses[@ViewBag.AddressIndex].State" id="selectOtherAddressState">
+                    <option>Select</option>
+                    @foreach (var state in ViewBag.stateList)
+                    {
+                        <option value="@state.Name">@state.Name</option>
+                    }
+                </select>
+                @*    <input type="text" name="OtherAddresses[' + @ViewBag.AddressIndex + '].State" class="form-control" />*@
+
+
+
+
+                <span class="field-validation-valid" data-valmsg-for="OtherAddresses[@ViewBag.AddressIndex].State" data-valmsg-replace="true"></span>
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="control-label required">Country</label>
+                <input type="text" name="OtherAddresses[@ViewBag.AddressIndex].Country" class="form-control" value="India" />
+                <span class="field-validation-valid" data-valmsg-for="OtherAddresses[@ViewBag.AddressIndex].Country" data-valmsg-replace="true"></span>
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="control-label required">Pincode</label>
+                <input type="text" name="OtherAddresses[@ViewBag.AddressIndex].PinCode" class="form-control" />
+                <span class="field-validation-valid" data-valmsg-for="OtherAddresses[@ViewBag.AddressIndex].PinCode" data-valmsg-replace="true"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

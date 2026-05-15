@@ -1,0 +1,280 @@
+﻿@model ARC.PIForm.Model.Entities.PreviousEmploymentDetails
+@{
+    ViewBag.Title = "Previous Employment Details Form";
+}
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+
+@using (Html.BeginForm("Create", "PreviousEmployment", new { id = "frmPrevEmployementInfo", enctype = "multipart/form-data" }))
+{
+
+        <input id="nagvigateUrl" name="nagvigateUrl" type="hidden" />
+        <input type="hidden" id="ps" value=@ViewBag.Location>
+        <div class="content-box">
+            <div class="row">
+                <p class="col-md-6 content-heading">PREVIOUS EMPLOYMENT DETAILS</p>
+            </div>
+            <div class="row">
+                @*<h5 class="col-md-12"><span class="glyphicon glyphicon-hand-right"></span> Please specify your duration as per your relieving and experience letter.</h5>*@
+                <h5 class="col-md-12"><span class="glyphicon glyphicon-hand-right"></span> Please provide last 5 years of employment information.</h5>
+                @*<h5 class="col-md-12"><span class="glyphicon glyphicon-hand-right"></span> Please provide information about past employments, i.e., details of the immediate past Five (5) years or last 2 employers starting from the latest in reverse chronological order.</h5>*@
+            </div>
+            <div class="row">
+                <p class="col-md-10 content-sub-heading">Present & Previous Employment Details</p>
+                <p class="col-md-2" style="text-align:right">
+                    <a href="javascript:void(0)" onclick="getPreviousEmploymentDetails(0)" title="add employment details">
+                        <i class="glyphicon glyphicon-plus"></i> Add
+                    </a>
+                </p>
+            </div>
+
+            <div class="row">
+                <p class="col-md-10 content-sub-heading required">Resignation Mail/Letter of Present Employment</p>
+                <p class="col-md-2" style="text-align:right">
+                    <a href="javascript:void(0)" onclick="getPreviousEmploymentDetailsResignationMail(0)" title="add employment details">
+                        <i class="glyphicon glyphicon-plus"></i> Add
+                    </a>
+                </p>
+            </div>
+            <div class="row">
+                <label class="col-md-4 required" style="color: #015a82;font-size: 15px;">Experience till date (in months):</label>
+                @Html.TextBoxFor(model => model.PreviousEmployments[0].WorkExperience, "", new { @class = "", @id = "expInMonths", @maxlength = "3" })
+                @Html.ValidationMessageFor(model => model.PreviousEmployments[0].WorkExperience, "", new { @class = "text-danger" })
+                @*<input type="hidden" id="country" value="@ViewBag.Location">*@
+                @*@Html.HiddenFor(model=> model.PreviousEmployments[0].)*@
+                @*@if (Model != null)
+                    {
+                    <label class="col-md-4" style="color: #015a82;font-size: 15px;">Experience before emids (in months): @(string.IsNullOrEmpty(Model.PreviousEmployments[0].WorkExperience) == true ? "0" : Model.PreviousEmployments[0].WorkExperience)</label>
+                    }
+                    else
+                    {
+                    <label class="col-md-4" style="color: #015a82;font-size: 15px;">Experience before emids (in months): 0</label>
+                    }*@
+            </div>
+            <div class="row">
+                <div class="employementDetails">
+                    @if (Model != null && Model.PreviousEmployments != null)
+                    {
+                        foreach (var employement in Model.PreviousEmployments)
+                        {
+                            <div class="employementSection col-md-12">
+                                <div class="accordion">
+                                    <div class="panel-title">  @employement.OrganizationName</div>
+                                    @if (!employement.IsDisabled)
+                                    {
+                                        <div class="accordian-edit">
+
+                                            <a href="javascript:void(0)" class="action-btn" title="edit employement details" onclick="getPreviousEmploymentDetails(@employement.CandidateEmploymentDetailsId)">
+                                                <i class="glyphicon glyphicon-pencil"></i>
+                                            </a>
+                                            <a href="javascript:void(0)" class="action-btn" title="delete employement details" onclick="showDeletePreviousEmploymentConfirmPopup(@employement.CandidateEmploymentDetailsId)">
+                                                <i class="glyphicon glyphicon-remove"></i>
+                                            </a>
+
+                                        </div>
+
+                                    }
+                                    else
+                                    {
+                                        <div class="accordian-edit">
+                                            <a>
+                                                <i class="glyphicon">&nbsp</i>
+                                            </a>
+                                        </div>
+                                    }
+
+
+                                </div>
+                                <div class="employement-panel">
+                                    <div class="row">
+                                        <div class="col-md-3 right-align"> <label>Organization Location:	</label></div>
+                                        <div class="col-md-3">
+                                            <p class="panel-data">@employement.OrganizationLocation</p>
+                                        </div>
+                                        <div class="col-md-3 right-align"> <label>Last Held Designation:</label></div>
+                                        <div class="col-md-3">
+                                            <p class="panel-data">@employement.Designation</p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-3 right-align"> <label>Employee Code:</label></div>
+                                        <div class="col-md-3">
+                                            <p class="panel-data">@employement.EmployeeCode</p>
+                                        </div>
+                                        <div class="col-md-3 right-align"> <label>Duration:</label></div>
+                                        <div class="col-md-3">
+                                            <p class="panel-data">@employement.EmploymentStartDate - @(employement.EmploymentEndDate == null ? "Not Specified" : employement.EmploymentEndDate) </p>
+                                        </div>
+                                    </div>
+                                    @*<div class="row">
+                                            <div class="col-md-3 right-align"> <label>HR Name:</label></div>
+                                            <div class="col-md-3">
+                                                <p class="panel-data">@employement.HumanResourceName</p>
+                                            </div>
+                                            <div class="col-md-3 right-align"> <label>HR Designation:</label></div>
+                                            <div class="col-md-3">
+                                                <p class="panel-data">@employement.HumanResourceDesignation</p>
+                                            </div>
+                                        </div>*@
+                                    <div class="row">
+                                        <div class="col-md-3 right-align"> <label>Company Board Line:</label></div>
+                                        <div class="col-md-3">
+                                            <p class="panel-data">@employement.HumanResourceContact</p>
+                                        </div>
+                                        @*<div class="col-md-3 right-align"> <label>HR Mail ID:</label></div>
+                                            <div class="col-md-3">
+                                                <p class="panel-data">@employement.HumanResourceMail</p>
+                                            </div>*@
+                                        <div class="col-md-3 right-align"> <label>Annual CTC:</label></div>
+                                        <div class="col-md-3">
+                                            <p class="panel-data">@employement.AnnualCompensation</p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-3 right-align"> <label>Reason For Leaving:</label></div>
+                                        <div class="col-md-3">
+                                            <p class="panel-data" id="ReasonForLeaving">@(string.IsNullOrEmpty(employement.ReasonForLeaving) == true ? "NA" : employement.ReasonForLeaving)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-md-12"></div>
+                    }
+                </div>
+            </div>
+
+
+            @*<div class="row">
+                    <label class="col-md-3">Resignation/Letter Mail Documents:</label>
+                    <div class="col-md-9">
+                        @if (Model.PreviousEmployments.ToList()[0].ResignationAcceptanceFileList != null && Model.PreviousEmployments.ToList()[0].ResignationAcceptanceFileList.Count > 0)
+                        {
+                            foreach (var file in Model.PreviousEmployments.ToList()[0].ResignationAcceptanceFileList)
+                            {
+                                <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                            }
+                        }
+                        else
+                        {
+                            <span>No documents found.</span>
+                        }
+                    </div>
+                </div>*@
+        </div>
+
+        <div class="content-box">
+            <div class="row">
+                <div class="col-md-12" style="text-align:right">
+                    @*@Html.ActionLink("Previous", "Create", "EducationDetails", null, new { @class = "btn btn-nav" })
+                        @Html.ActionLink("Next", "Create", "References", null, new { @class = "btn btn-nav" })*@
+                    <input type="submit" value="Previous" name="btnClick" class="btn btn-nav" id="btnNavPrevious" />
+                    <input type="submit" value="Next" name="btnClick" class="btn btn-nav" id="btnNavNext" />
+                </div>
+            </div>
+        </div>
+   
+
+}
+
+<!-- previous employment details popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="previousemployment-modal" data-keyboard="false" data-backdrop="static">
+</div>
+
+<!-- previous employment delete confirm popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="previousemployment-delete-confirm" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="actionHeader">Confirm</h4>
+            </div>
+            <div class="modal-body" style="font-size:14px">
+                Are you sure want to delete previous employment details?
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" class="btn btn-primary" id="btnDeleteEmployement" employmentid="">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#0D0359">
+                <h5 class="modal-title" id="myModalLabel" style="color:white">Modal Title</h5>
+                @*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true"  style="color:white">&times;</span>
+                </button>*@
+            </div>
+            <div class="modal-body">
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" style="background-color:#0D0359; color:white">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" id="partialSaveModal" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"  id="partialok"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Experience saved successfully</h4>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="partialok">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@*<div class="modal fade" tabindex="-1" role="dialog" id="partialSaveModal" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:14px">
+                Experience saved successfully
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>*@
+
+
+@section scripts{
+    <script src="~/Scripts/CustomJs/PIF-PreviousEmployment.js"></script>
+    <script src="~/Scripts/jquery.loading.min.js"></script>
+    <link href="~/Content/loading.min.css" rel="stylesheet" />
+    <script type="text/javascript"></script>
+
+}
+
+@*<script>
+        $(document).ready(function () {
+            debugger
+            $('#btnNavNext').click(function () {
+                var x = @ViewBag.IsResignationLetterUploaded;
+                if (!x) {
+                    alert("Please Upload Resignation Letter!");
+                    return false
+                }
+            })
+        })
+    </script>*@

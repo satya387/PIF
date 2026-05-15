@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<repositories>
+  <repository path="..\ARC.PIForm.Data\packages.config" />
+  <repository path="..\ARC.PIForm.Web\packages.config" />
+  <repository path="..\Arc.SharepointService\packages.config" />
+</repositories>

@@ -1,0 +1,269 @@
+﻿
+$(function () {
+    showOtherQualificationTextBox();
+});
+
+$(document).on("change", "#ddlHighestQualification", function () {
+    showOtherQualificationTextBox();
+});
+
+
+$(document).on("click", ".btnPISubmit", function () {
+    debugger;
+    var isSave = $(this).attr("isSave");
+    if (isSave == "true") {
+        var formdata = new FormData($("#frmPIForm").get(0));
+        $.ajax({
+            url: "/piform/Create",
+            type: 'POST',
+            cache: false,
+            contentType: false,
+            processData: false,
+            //dataType: "json",
+            data: formdata,
+            crossDomain: true,
+            success: function (success) {
+                $("#partialSaveModal").modal("show");
+            },
+            error: function (xhr, status) {
+            }
+        });
+    } else {
+        var isFormValid = $("#frmPIForm").valid();
+        var isClientSideValid = validateForm();
+        if (isFormValid == true && isClientSideValid == true) {
+            $("#frmPIForm").submit();
+        }
+    }
+});
+
+//$(document).on("focusout", "#FirstName", function () {
+//    debugger
+    
+//})
+
+$(document).on("keyup", "#txtOtherQualification", function () {
+    $("#errOtherQualification").text("");
+});
+
+
+function showOtherQualificationTextBox() {
+    if ($("#ddlHighestQualification").val() == "Others") {
+        $("#divOtherQualification").show();
+    } else {
+        $("#txtOtherQualification").val("");
+        $("#errOtherQualification").text("");
+        $("#divOtherQualification").hide();
+    }
+}
+
+function validateForm() {
+    debugger
+    var isValid = true;
+    if ($.trim($("#txtOtherQualification").val()) == "" && $("#ddlHighestQualification").val() == "Others") {
+        $("#errOtherQualification").text("Other highest qualification is mandatory");
+        isValid = false;
+    } else {
+        $("#errOtherQualification").text("");
+    }
+
+    if ($("#txtEmergencyContact").length > 0 && $.trim($("#txtmobilenumber").val()) != "" && ($.trim($("#txtEmergencyContact").val()) == $.trim($("#txtmobilenumber").val()))) {
+        $("#txtEmergencyContact").next("span").addClass("field-validation-error");
+        $("#txtEmergencyContact").next("span").text("The Mobile & Emergency contact Number cannot be the same");
+        isValid = false;
+    }
+
+    // for mega drive
+    //if ($("#txtAnniversary").length > 0 && $("#ddlMaritalStatus").val() == "Married") {
+    //    if ($.trim($("#txtAnniversary").val()) == "") {
+    //        $("#txtAnniversary").next("span").addClass("field-validation-error");
+    //        $("#txtAnniversary").next("span").text("Anniversary date is mandatory");
+    //        isValid = false;
+    //    }
+    //}
+    var isVisaValid = validateVisaTable();
+    if (!isVisaValid) {
+        isValid = false;
+    }
+    var isDependentDetailsValid = validateDependentDetails();
+    if (!isDependentDetailsValid) {
+        isValid = false;
+    }
+    return isValid;
+}
+function validateVisaTable() {
+    var isVisaValid = true;
+    var count = 0;
+    $('#visaTable > tbody  > tr').each(function () {
+        var countryName = $(this).find('td:eq(0)').find("select").val();
+        if (countryName.length>0) {
+            var visaType = $('#VisaDetails_' + count + '__VisaType').val();
+            var visaExpDate = $('#VisaDetails_' + count + '__VisaExpiry').val();
+            if (visaType.length < 1) {
+                $('#errVisaDetails_VisaType-' + count).text("Visa Type is mandatory");
+                isVisaValid = false;
+            }
+            if (visaExpDate.length < 1) {
+                $('#errVisaDetails_VisaExpiry-' + count).text("Visa Expiry is mandatory");
+                isVisaValid = false;
+            }
+        }
+        count += 1;
+    });
+    return isVisaValid;
+}
+$(document).on("change keyup", ".visaType", function () {
+    debugger
+    var visaTypeId = $(this).attr("id");
+    var numberArray = visaTypeId.split("_");
+    var visaTypeIdNumber = numberArray[1];
+    if ($(this).val().length > 0) {
+        $("#errVisaDetails_VisaType-" + visaTypeIdNumber).text("");
+    } else {
+        $("#errVisaDetails_VisaType-"+visaTypeIdNumber).text("Visa Type is mandatory");
+    }
+})
+$(document).on("change", ".visaExpiry", function () {
+    debugger
+    var visaExpId = $(this).attr("id");
+    var numberArray = visaExpId.split("_");
+    var visaExpIdNumber = numberArray[1];
+    if ($(this).val().length > 0) {
+        $("#errVisaDetails_VisaExpiry-" + visaExpIdNumber).text("");
+    } else {
+        $("#errVisaDetails_VisaExpiry-" + visaExpIdNumber).text("Visa Expiry is mandatory");
+    }
+})
+$(document).on("change", ".visaIssuedPlace", function () {
+    if ($(this).val().length < 1) {
+        var visaIssuedPlaceId = $(this).attr("id");
+        var numberArray = visaIssuedPlaceId.split("_");
+        var visaIssuedPlaceIdNumber = numberArray[1];
+        $("#VisaDetails_" + visaIssuedPlaceIdNumber + "__VisaType").val("");
+        $("#VisaDetails_" + visaIssuedPlaceIdNumber + "__VisaExpiry").val("");
+        $("#errVisaDetails_VisaType-" + visaIssuedPlaceIdNumber).text("");
+        $("#errVisaDetails_VisaExpiry-" + visaIssuedPlaceIdNumber).text("");
+    }
+})
+$(document).on("click", ".btnPISubmitSpc", function () {
+    debugger;
+    var isSave = $(this).attr("isSave");
+    var isNumberValid = validEmergencyNumber();
+    if (isSave == "true" && isNumberValid) {
+        var formdata = new FormData($("#frmPIForm").get(0));
+        $.ajax({
+            url: "/PersonalInfo/Create",
+            type: 'POST',
+            cache: false,
+            contentType: false,
+            processData: false,
+            //dataType: "json",
+            data: formdata,
+            crossDomain: true,
+            success: function (success) {
+                $("#partialSaveModal").modal("show");
+            },
+            error: function (xhr, status) {
+            }
+        });
+    } else {
+        //var isFormValid = $("#frmPIForm").valid();
+        //var isClientSideValid = validateForm();
+        //var isNumberValid = validEmergencyNumber();
+        //if (isFormValid == true && isClientSideValid == true && isNumberValid) {
+            $("#frmPIForm").submit();
+        //}
+    }
+});
+$(document).on("keyup blur", "#txtEmergencyContact", function () {
+    validEmergencyNumber();
+})
+function validEmergencyNumber() {
+    debugger
+    var isValid = true;
+    var phone = $("#txtmobilenumber").val();
+    var emergencyNumber = $("#txtEmergencyContact").val();
+    if (phone == emergencyNumber) {
+        if (emergencyNumber != "") {
+            $("#errEmergency").css("color", "red");
+            $("#errEmergency").text("The Mobile & Emergency contact Number cannot be the same");
+        }
+        isValid = false;
+    }
+    return isValid;
+}
+function validateDependentDetails() {
+    var isValid = true;
+    var SpouseName = $("#SpouseName").val();
+    var FirstChildName = $("#FirstChildName").val();
+    var SecondChildName = $("#SecondChildName").val();
+    if (SpouseName.length > 0) {
+        var SpouseBirthDate = $("#SpouseBirthDate").val();
+        if (SpouseBirthDate.length > 0) {
+            $("#lblSpouseBirthDate").text("");
+        } else {
+            isValid = false;
+            $("#lblSpouseBirthDate").css("color", "red");
+            $("#lblSpouseBirthDate").text("Spouse's date of birth is mandatory");
+        }
+    }
+    if (FirstChildName.length > 0) {
+        var FirstChildBirthDate = $("#FirstChildBirthDate").val();
+        if (FirstChildBirthDate.length > 0) {
+            $("#lblFirstChildBirthDate").text("");
+        } else {
+            isValid = false;
+            $("#lblFirstChildBirthDate").css("color", "red");
+            $("#lblFirstChildBirthDate").text("Child 1 date of birth is mandatory");
+        }
+    }
+    if (SecondChildName.length > 0) {
+        var SecondChildBirthDate = $("#SecondChildBirthDate").val();
+        if (SecondChildBirthDate.length > 0) {
+            $("#lblSecondChildBirthDate").text("");
+        } else {
+            isValid = false;
+            $("#lblSecondChildBirthDate").css("color", "red");
+            $("#lblSecondChildBirthDate").text("Child 2 date of birth is mandatory");
+        }
+    }
+    return isValid;
+}
+$(document).on("keyup", "#SpouseName", function () {
+    if ($(this).val().length > 0) {
+        $("#reqSpouceDob").addClass("required");
+    } else {
+        $("#reqSpouceDob").removeClass("required");
+        $("#lblSpouseBirthDate").text("");
+        $("#SpouseBirthDate").val("");
+    }
+})
+$(document).on("keyup", "#FirstChildName", function () {
+    if ($(this).val().length > 0) {
+        $("#reqChild1Dob").addClass("required");
+    } else {
+        $("#reqChild1Dob").removeClass("required");
+        $("#lblFirstChildBirthDate").text("");
+        $("#FirstChildBirthDate").val("");
+    }
+})
+$(document).on("keyup", "#SecondChildName", function () {
+    if ($(this).val().length > 0) {
+        $("#reqChild2Dob").addClass("required");
+    } else {
+        $("#reqChild2Dob").removeClass("required");
+        $("#lblSecondChildBirthDate").text("");
+        $("#SecondChildBirthDate").val("");
+    }
+})
+$(document).ready(function () {
+    if ($("#SpouseName").val().length > 0) {
+        $("#reqSpouceDob").addClass("required");
+    }
+    if ($("#FirstChildName").val().length > 0) {
+        $("#reqChild1Dob").addClass("required");
+    }
+    if ($("#SecondChildName").val().length > 0) {
+        $("#reqChild2Dob").addClass("required");
+    }
+})

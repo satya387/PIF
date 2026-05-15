@@ -1,0 +1,285 @@
+﻿@using ARC.PIForm.Model.Entities
+@model SPCPersonalInformationEntity
+@{
+    ViewBag.Title = "Required Information";
+    Layout = "~/Views/Shared/_INSPCLayout.cshtml";
+}
+
+<style>
+    #txtprefix {
+        float: left;
+        width: 20%;
+        text-align: center;
+        height: 28px;
+    }
+
+    #txtmobilenumber {
+        width: 80%;
+        margin: 0 0 0 0px;
+    }
+    #txtprefixEmergency {
+        float: left;
+        width: 20%;
+        text-align: center;
+        height: 28px;
+    }
+
+    #txtEmergencyContact {
+        width: 80%;
+        margin: 0 0 0 0px;
+    } 
+</style>
+
+@using (Html.BeginForm("Create", "PersonalInfo", FormMethod.Post, new { @id = "frmPIForm" }))
+{
+    <input id="nagvigateUrl" name="nagvigateUrl" type="hidden" />
+    var educations = (List<ARC.PIForm.Model.Entities.EducationMaster>)ViewBag.educationList;
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-heading">PERSONAL DETAILS</p>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">Prefix</label>
+                    @{ var prefixList = new SelectList(new List<SelectListItem>
+                               {
+                                   new SelectListItem {Text = "Mr.", Value = "Mr."},
+                                   new SelectListItem {Text = "Ms.", Value = "Ms."}
+                               }, "Value", "Text"); }
+                    @Html.DropDownListFor(model => model.Prefix, prefixList, "Select", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Prefix)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">First Name</label>
+                    @Html.TextBoxFor(model => model.FirstName, new { @title = "Please enter your first name. As per 10th and Passport only", @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.FirstName)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Middle Name</label>
+                    @Html.TextBoxFor(model => model.MiddleName, new { @title = "Please enter your middle name. As per 10th and Passport only", @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.MiddleName)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Last Name</label>
+                    @Html.TextBoxFor(model => model.LastName, new { @title = "Please enter your last name. As per 10th and Passport only", @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.LastName)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">Blood Group</label>
+                    @{ var BloodgroupList = new SelectList(new List<SelectListItem>
+                               {
+                                   new SelectListItem {Text = "O+ve", Value = "O+ve"},
+                                   new SelectListItem {Text = "O-ve", Value = "O-ve"},
+                                   new SelectListItem {Text = "A+ve", Value = "A+ve"},
+                                   new SelectListItem {Text = "A-ve", Value = "A-ve"},
+                                   new SelectListItem {Text = "B+Ve", Value = "B+ve"},
+                                   new SelectListItem {Text = "B-ve", Value = "B-ve"},
+                                   new SelectListItem {Text = "AB+ve",Value = "AB+ve"},
+                                   new SelectListItem {Text = "AB-ve",Value = "AB-ve"},
+                                   new SelectListItem {Text = "A1+ve",Value = "A1+ve"},
+                                   new SelectListItem {Text = "A1-ve",Value = "A1-ve"},
+                                   new SelectListItem {Text = "A1B+ve",Value = "A1B+ve"},
+                                   new SelectListItem {Text = "A1B-ve",Value = "A1B-ve"},
+                                   new SelectListItem {Text = "A2+ve",Value = "A2+ve"},
+                                   new SelectListItem {Text = "A2-ve",Value = "A2-ve"},
+                                   new SelectListItem {Text = "A2B+ve",Value = "A2B+ve"},
+                                   new SelectListItem {Text = "A2B-ve",Value = "A2B-ve"},
+                                   new SelectListItem {Text = "B1+ve",Value = "B1+ve"}
+                               }, "Value", "Text"); }
+                    @Html.DropDownListFor(model => model.BloodGroup, BloodgroupList, "Select", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.BloodGroup)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Gender</label>
+                    @{
+    var selectList = new SelectList(
+new List<SelectListItem>
+                                        {
+                                            new SelectListItem {Text = "Male", Value = "Male"},
+                                            new SelectListItem {Text = "Female", Value = "Female"},
+                                            new SelectListItem {Text = "Other", Value = "Other"}
+                       }, "Value", "Text");
+                    }
+                    @Html.DropDownListFor(model => model.Gender, selectList, "Select", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Gender)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Date of Birth</label>
+                    @Html.TextBoxFor(model => model.BirthDate, "{0:MM/dd/yyyy}", new { @class = "datepicker form-control minimumage" })
+                    @Html.ValidationMessageFor(model => model.BirthDate)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Highest Qualification</label>
+                    @if (!string.IsNullOrEmpty(Model.Qualification) && !educations.Any(s => s.Education == Model.Qualification))
+                    {
+                        Model.Qualification = "Others";
+                    }
+                    @Html.DropDownListFor(model => model.Qualification, new SelectList(ViewBag.educationList, "Education", "Education"), "Select", new { @class = "form-control", @id = "ddlHighestQualification" })
+                    @Html.ValidationMessageFor(model => model.Qualification)
+                    <div id="divOtherQualification">
+                        @Html.TextBoxFor(model => model.OtherQualification, new { @class = "form-control", id = "txtOtherQualification", @maxlength = "50" })
+                        <span id="errOtherQualification" class="field-validation-error"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label">Experience before emids (in months)</label>
+                    @Html.TextBoxFor(model => model.WorkExperience, new { @title = "Experience needs to be captured as per the relieving letters.", @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.WorkExperience)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label">PAN Card Number</label>
+                    @Html.TextBoxFor(model => model.PanCardNumber, new { @class = "form-control text-uppercase", maxlength = "10" })
+                    @Html.ValidationMessageFor(model => model.PanCardNumber)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Aadhaar Card Number</label>
+                    @Html.TextBoxFor(model => model.AadharCardNumber, new { @class = "form-control", @title = "Aadhaar Card Number is mandatory", maxlength=12 })
+                    @Html.ValidationMessageFor(model => model.AadharCardNumber)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Passport Number</label>
+                    @Html.TextBoxFor(model => model.PassportNumber, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.PassportNumber)
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-heading">CONTACT INFORMATION</p>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">Email Address</label>
+                    @Html.TextBoxFor(model => model.EmailAddress, new { @class = "form-control", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.EmailAddress)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Mobile Number</label>
+                    <div class="form-inline">
+                        @{
+    var mobileNumberPrefix = new SelectList(
+     new List<SelectListItem>{
+                                            new SelectListItem {Text = "+91", Value = "+91"},
+                                            new SelectListItem {Text = "+1", Value = "+1"},
+                                            new SelectListItem {Text = "+44", Value = "+44"}
+                                        }, "Value", "Text");
+                        }
+                        @Html.DropDownListFor(x => x.MobileNumberPrefix, mobileNumberPrefix, new { @Value = "+91", @id = "txtprefix", @readonly = "readonly" })
+                        @*@Html.TextBoxFor(model => model.MobileNumberPrefix, new { @Value = "+91", @id = "txtprefix", @readonly = "readonly" })*@
+                        @Html.TextBoxFor(model => model.MobileNumber, new { @class = "form-control", @id = "txtmobilenumber", @title = "Mobile number and Emergency contact should not be same", @maxlength = "10" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.MobileNumber)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Emergency Contact</label>
+                    <div class="form-inline">
+                        @Html.DropDownListFor(x => x.EmergencyNumberPrefix, mobileNumberPrefix, new { @Value = "+91", @id = "txtprefixEmergency", @readonly = "readonly" })
+                        @Html.TextBoxFor(model => model.EmergencyContact, new { @class = "form-control", @title = "Emergency contact should not be same as Mobile Number.", @id = "txtEmergencyContact", @maxlength = "10" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.EmergencyContact, "", new { @id = "errEmergency" })
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div class="content-box" id="currentAddress">
+        <div class="row">
+            <p class="col-md-12 content-heading">CURRENT ADDRESS</p>
+            @Html.HiddenFor(model => model.CurrentAddress.CandidateAddressId)
+        </div>
+        <div class="row" style="height: 95px;">
+            <div class="form-group">
+                <div class="col-md-6">
+                    <label class="control-label required">Address</label>
+                    @Html.TextAreaFor(model => model.CurrentAddress.Address, new { style = "height: 50px;", @cols = "60", @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CurrentAddress.Address)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label">Landmark</label>
+                    @Html.TextBoxFor(model => model.CurrentAddress.Landmark, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CurrentAddress.Landmark)
+                </div>
+                <div class="col-md-3">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">City/Town</label>
+                    @Html.TextBoxFor(model => model.CurrentAddress.City, new { @class = "form-control", @Value = Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.City) ? Model.CurrentAddress.City : "Bengaluru" })
+                    @Html.ValidationMessageFor(model => model.CurrentAddress.City)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">State</label>
+                    @Html.DropDownListFor(model => model.CurrentAddress.State, new SelectList(ViewBag.stateList, "Name", "Name", (Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.State) ? Model.CurrentAddress.State : "Karnataka")), "Select", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CurrentAddress.State)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Country</label>
+                    @Html.TextBoxFor(model => model.CurrentAddress.Country, new { @class = "form-control", @Value = Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.Country) ? Model.CurrentAddress.Country : "India" })
+                    @Html.ValidationMessageFor(model => model.CurrentAddress.Country)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Pincode</label>
+                    @Html.TextBoxFor(model => model.CurrentAddress.PinCode, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CurrentAddress.PinCode)
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content-box">
+        <div class="row">
+            <div class="col-md-6">
+                <input type="button" value="Save" name="btnClick" class="btn btn-submit btnPISubmitSpc" issave="true" />
+            </div>
+            <div class="col-md-6" style="text-align: right">
+                <input type="button" value="Next" name="btnClick" class="btn btn-nav btnPISubmitSpc" id="btnNavNext" />
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Pertial save popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="partialSaveModal" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Message</h4>
+            </div>
+            <div class="modal-body">
+                <p> Record saved successfully. </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/CustomJs/PIF-PersonalInformation.js"></script>
+    <script>
+        $(function () {
+            $("#btnNavNext").click(function () {
+                $("#nagvigateUrl").val($("#pif-menu li.active").next("li").find("a").attr("nav-link"));
+            });
+        });
+    </script>
+}

@@ -1,0 +1,142 @@
+﻿@model List<ARC.PIForm.Model.Entities.ReferenceDetails>
+@{
+    ViewBag.Title = "Professional Reference Details Form";
+}
+
+@using (Html.BeginForm("Create", "References"))
+{
+    <input id="nagvigateUrl" name="nagvigateUrl" type="hidden" />
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-6 content-heading">PROFESSIONAL REFERENCE DETAILS</p>
+            <p class="col-md-6" style="text-align:right">
+                
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h5><span class="glyphicon glyphicon-hand-right"></span> Please enter previous 3 professional reference(s) details. </h5>
+            </div>
+            @*<div class="col-md-12">
+            <h5><span class="glyphicon glyphicon-hand-right"></span> Please enter <span id="spanPrvRefId"></span> professional reference(s) 2 for each organization starting from current in reverse chronological order.</h5>
+        </div>*@
+        </div>
+        <div class="row">
+            <p class="col-md-10 content-sub-heading">Present & Previous Employment Details</p>
+            <p class="col-md-2" style="text-align:right">
+                <a href="javascript:void(0)" onclick="getReferencesDetails('')" class="action-btn" title="add reference details">
+                    <i class="glyphicon glyphicon-plus"></i>Add
+                </a>
+            </p>
+        </div>
+        @if (Model != null && Model.Count > 0)
+        {
+            int i = 1;
+            foreach (var reference in Model)
+            {
+                <div class="row">
+                    <div class="referenceSection col-md-12">
+                        <div class="accordion">
+                            <div class="panel-title">  Professional References @i - @reference.Reference1.Organization</div>
+                            <div class="accordian-edit">
+                                <a href="javascript:void(0)" title="edit professional references" class="action-btn" onclick="getReferencesDetails('@reference.Reference1.Guid')">
+                                    <i class="glyphicon glyphicon-pencil"></i>
+                                </a>
+                                <a href="javascript:void(0)" class="action-btn" title="delete professional references" onclick="showDeleteReferencesConfirmPopup('@reference.Reference1.Guid')">
+                                    <i class="glyphicon glyphicon-remove"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                        <div class="reference-panel">
+                            <div class="row">
+                                <div class="panel-sub-title col-md-12">Reference 1 <span style="font-style:italic;">(preferably your last Reporting Manager or someone from your team)</span></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-2 right-align"> <label>Name:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.Name</p>
+                                </div>
+                                @*<div class="col-md-2 right-align"> <label>Duration of Association:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.FromDate @(!string.IsNullOrEmpty(reference.Reference1.ToDate) ? "-" : "") @reference.Reference1.ToDate</p>
+                                </div>*@
+                                <div class="col-md-2 right-align"> <label>Mobile:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.Mobile</p>
+                                </div>
+                                <div class="col-md-2 right-align"> <label>Designation:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.Designation</p>
+                                </div>
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-2 right-align"> <label>Official Email:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.Email</p>
+                                </div>
+                                @*<div class="col-md-2 right-align"> <label>Alternate Number:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.AlternateNumber</p>
+                                </div>*@
+                            </div>
+
+
+                            
+
+                        </div>
+                    </div>
+                </div>
+                i++;
+            }
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12">No records found.</div>
+            </div>
+        }
+
+    </div>
+
+    <div class="content-box">
+        <div class="row">
+            <div class="col-md-offset-6 col-md-6" style="text-align:right">
+                @*@Html.ActionLink("Previous", "Create", "PreviousEmployment", null, new { @class = "btn btn-nav" })
+                    @Html.ActionLink("Next", "Create", "AdditionalDetails", null, new { @class = "btn btn-nav" })*@
+                <input type="submit" value="Previous" name="btnClick" class="btn btn-nav" id="btnNavPrevious" />
+                <input type="submit" value="Next" name="btnClick" class="btn btn-nav" id="btnNavNext" />
+            </div>
+        </div>
+    </div>
+}
+<!-- education details popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="references-modal" data-keyboard="false" data-backdrop="static">
+</div>
+
+<!-- references delete confirm popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="references-delete-confirm" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="actionHeader">Confirm</h4>
+            </div>
+            <div class="modal-body" style="font-size:14px">
+                Are you sure want to delete reference details?
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" class="btn btn-primary" id="btnDeleteReferences" referenceid="">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/CustomJs/PIF-References.js"></script>
+}

@@ -1,0 +1,397 @@
+﻿@using ARC.PIForm.Model.Entities
+@model SPCCandidateViewModel
+
+@{
+    ViewBag.Title = "Review";
+    Layout = "~/Views/Shared/_INSPCLayout.cshtml";
+}
+<style>
+    .underline:hover {
+        text-decoration: underline !important;
+    }
+</style>
+@if (Model.PIFCanidateValidations != null && Model.PIFCanidateValidations.Count > 0)
+{
+    <div class="content-box">
+        <div class="row">
+            <ul>
+                @foreach (var tabMessage in Model.PIFCanidateValidations)
+                {
+                    <li class="field-validation-error">@tabMessage.TabMessage</li>
+                }
+            </ul>
+        </div>
+    </div>
+}
+<div class="content-box">
+    <div class="row">
+        <p class="col-md-12 content-heading">REVIEW</p>
+    </div>
+    <div class="row">
+        <p class="col-md-12 content-sub-heading">PERSONAL INFORMATION</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <label>Full Name:</label>
+            @Model.CandidateDetails.Prefix
+            @Model.CandidateDetails.FirstName
+            @Model.CandidateDetails.MiddleName
+            @Model.CandidateDetails.LastName
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3">
+            <label>Gender: </label>
+            @Model.CandidateDetails.Gender
+        </div>
+        <div class="col-md-3">
+            <label>Date of Birth:</label>
+            @(Model.CandidateDetails.BirthDate != null ? Convert.ToDateTime(Model.CandidateDetails.BirthDate).ToString("MM/dd/yyyy") : "")
+        </div>
+        <div class="col-md-3">
+            <label>Highest Qualification:</label>
+            @Model.CandidateDetails.Qualification
+        </div>
+        <div class="col-md-3">
+            <label>Experience before emids (in months): </label>
+            @Model.CandidateDetails.WorkExperience
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3">
+            <label>PAN Card Number:</label>
+            @Model.CandidateDetails.PanCardNumber
+        </div>
+        <div class="col-md-3">
+            <label>Aadhaar Card Number:</label>
+            @Model.CandidateDetails.AadharCardNumber
+        </div>
+        <div class="col-md-3">
+            <label>Passport Number:</label>
+            @Model.CandidateDetails.PassportNumber
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">PAN Card Documents: </label>
+        <div class="col-md-9">
+            @if (Model.Documents.PanFilesList != null && Model.Documents.PanFilesList.Count > 0)
+            {
+                foreach (var file in Model.Documents.PanFilesList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Aadhaar Card Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.AdharFilesList != null && Model.Documents.AdharFilesList.Count > 0)
+            {
+                foreach (var file in Model.Documents.AdharFilesList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">CV Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.CVFileList != null && Model.Documents.CVFileList.Count > 0)
+            {
+                foreach (var file in Model.Documents.CVFileList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Passport Documents:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.PassportFileList != null && Model.Documents.PassportFileList.Count > 0)
+            {
+                foreach (var file in Model.Documents.PassportFileList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Photos:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.PhotoList != null && Model.Documents.PhotoList.Count > 0)
+            {
+                foreach (var file in Model.Documents.PhotoList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="content-box">
+    <div class="row">
+        <p class="col-md-12 content-sub-heading">CONTACT INFORMATION</p>
+    </div>
+    <div class="row">
+        <div class="col-md-3">
+            <label>Email Address:</label>
+            @Model.CandidateDetails.EmailAddress
+        </div>
+        <div class="col-md-3">
+            <label>Mobile Number:</label>
+            @Model.CandidateDetails.MobileNumberPrefix @Model.CandidateDetails.MobileNumber
+        </div>
+        <div class="col-md-3">
+            <label>Emergency Contact:</label>
+            @Model.CandidateDetails.EmergencyNumberPrefix @Model.CandidateDetails.EmergencyContact
+        </div>
+    </div>
+</div>
+
+
+<div class="content-box">
+    <div class="row">
+        <p class="col-md-12 content-sub-heading">CURRENT ADDRESS</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <label>Address:</label>
+            @Model.CandidateDetails.CurrentAddress.Address
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            <label>City/Town:</label>
+            @Model.CandidateDetails.CurrentAddress.City
+        </div>
+        <div class="col-md-2">
+            <label>State:</label>
+            @Model.CandidateDetails.CurrentAddress.State
+        </div>
+        <div class="col-md-2">
+            <label>Country:</label>
+            @Model.CandidateDetails.CurrentAddress.Country
+        </div>
+        <div class="col-md-2">
+            <label>Pincode:</label>
+            @Model.CandidateDetails.CurrentAddress.PinCode
+        </div>
+        <div class="col-md-4">
+            <label>Landmark:</label>
+            @Model.CandidateDetails.CurrentAddress.Landmark
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Rental agreement/PG Rent Documents:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.RAFileList != null && Model.Documents.RAFileList.Count > 0)
+            {
+                foreach (var file in Model.Documents.RAFileList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Electricity Bill Documents:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.EBFileList != null && Model.Documents.EBFileList.Count > 0)
+            {
+                foreach (var file in Model.Documents.EBFileList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+
+</div>
+<div class="content-box">
+    <div class="row">
+        <div class="col-md-12 content-sub-heading">EMPLOYMENT DOCUMENTS</div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Contract Letters:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.ContractFileList != null && Model.Documents.ContractFileList.Count > 0)
+            {
+                foreach (var file in Model.Documents.ContractFileList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a>
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Deputation Letters:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.DeputationFileList != null && Model.Documents.DeputationFileList.Count > 0)
+            {
+                foreach (var file in Model.Documents.DeputationFileList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a>
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 content-sub-heading">OTHER DOCUMENTS</div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">WriteUp:</label>
+        <div class="col-md-9">
+            @*@if (Model.Documents.WriteUpFileList != null && Model.Documents.WriteUpFileList.Count > 0)
+            {
+                foreach (var file in Model.Documents.WriteUpFileList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }*@
+            <a href="javascript:void(0)" onclick="getWriteupsDetails(@ViewBag.CandidateId)" class="action-btn underline">Writeup Details</a>
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Letter of Agreement:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.LOAFileList != null && Model.Documents.LOAFileList.Count > 0)
+            {
+                foreach (var file in Model.Documents.LOAFileList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span> No documents found.</span>
+            }
+        </div>
+    </div>
+</div>
+
+
+<div class="content-box">
+    @using (Html.BeginForm("Submit", "PersonalInfo"))
+    {
+        if (Model.PIFCanidateValidations.Count == 0)
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.CheckBox("chkDisclaimer", false, new { id = "chkConfirm" }) I hereby declare that my statements in this form and on my resume or documents provided by me to eMids are correct to the best of my knowledge.
+                    I acknowledge and agree that providing any false information may result in termination of my employment.
+                    I give consent to eMids to institute and conduct a background check to verify the information furnished by me in this form.
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="text" id="txtSubmittedLocation" name="txtSubmittedLocation" class="form-control" placeholder="Place" maxlength="50" />
+                    <span class="field-validation-error" id="errMsg"></span>
+                </div>
+                <div class="col-md-8">
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <input type="submit" id="btnSubmit" name="btnSubmit" value="Submit" class="btn btn-submit" disabled />
+                </div>
+                <div class="col-md-6" style="text-align:right">
+                    @Html.ActionLink("Previous", "Create", "DocumentDetails", null, new { @class = "btn btn-nav" })
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-12" style="text-align: right">
+                @Html.ActionLink("Previous", "Create", "DocumentDetails", null, new { @class = "btn btn-nav" })
+            </div>
+        }
+    }
+</div>
+<!-- WriteUp  form popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="WriteUpForm-modal" data-keyboard="false" data-backdrop="static">
+</div>
+
+@section scripts{
+
+    <script>
+        $(document).on("click", "#btnSubmit", function () {
+            var location = $("#txtSubmittedLocation").val();
+            if ($.trim(location) !== "") {
+                $("#errMsg").text("");
+                return true;
+            } else {
+                $("#errMsg").text("Place is required");
+                return false;
+            }
+        });
+
+        $("#chkConfirm").change(function () {
+            if ($("#chkConfirm").is(':checked')) {
+                $("#btnSubmit").prop('disabled', false);
+            } else {
+                $("#btnSubmit").prop('disabled', true);
+            }
+        });
+
+        $("#txtSubmittedLocation").keypress(function () {
+            $("#errMsg").text("");
+        });
+
+        function getWriteupsDetails(cadidateId) {
+            debugger
+            AjaxCall.init("/DocumentDetails/CreateWriteupForm", { candidateId: cadidateId });
+            var data = AjaxCall.getData();
+            $("#WriteUpForm-modal").html(data);
+            $("#WriteUpForm-modal").modal();
+            $("#WriteUpForm :input").prop("disabled", true);
+        }
+    </script>
+}
+
+

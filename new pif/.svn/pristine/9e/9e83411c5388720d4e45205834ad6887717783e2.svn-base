@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ARC.PIForm.Web", "ARC.PIForm.Web\ARC.PIForm.Web.csproj", "{22EEAA98-7A49-476C-A378-1E229B1A0C83}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ARC.PIForm.Data", "ARC.PIForm.Data\ARC.PIForm.Data.csproj", "{EC95AA4C-95EA-4C13-9368-C2BA9D8BAA9D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ARC.PIForm.Model", "ARC.PIForm.Model\ARC.PIForm.Model.csproj", "{338D2657-F31D-41CE-B90F-41BAB78101A4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ARC.PIForm.Service", "ARC.PIForm.Service\ARC.PIForm.Service.csproj", "{4F6C480C-AB14-488A-93ED-88CC8646A7CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arc.SharepointService", "Arc.SharepointService\Arc.SharepointService.csproj", "{6ADECBC9-B62F-4861-990D-9EDDE5F692F2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{22EEAA98-7A49-476C-A378-1E229B1A0C83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22EEAA98-7A49-476C-A378-1E229B1A0C83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22EEAA98-7A49-476C-A378-1E229B1A0C83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22EEAA98-7A49-476C-A378-1E229B1A0C83}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC95AA4C-95EA-4C13-9368-C2BA9D8BAA9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC95AA4C-95EA-4C13-9368-C2BA9D8BAA9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC95AA4C-95EA-4C13-9368-C2BA9D8BAA9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC95AA4C-95EA-4C13-9368-C2BA9D8BAA9D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{338D2657-F31D-41CE-B90F-41BAB78101A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{338D2657-F31D-41CE-B90F-41BAB78101A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{338D2657-F31D-41CE-B90F-41BAB78101A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{338D2657-F31D-41CE-B90F-41BAB78101A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F6C480C-AB14-488A-93ED-88CC8646A7CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F6C480C-AB14-488A-93ED-88CC8646A7CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F6C480C-AB14-488A-93ED-88CC8646A7CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F6C480C-AB14-488A-93ED-88CC8646A7CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6ADECBC9-B62F-4861-990D-9EDDE5F692F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6ADECBC9-B62F-4861-990D-9EDDE5F692F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6ADECBC9-B62F-4861-990D-9EDDE5F692F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6ADECBC9-B62F-4861-990D-9EDDE5F692F2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

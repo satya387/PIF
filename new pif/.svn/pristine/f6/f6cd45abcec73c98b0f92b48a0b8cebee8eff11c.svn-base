@@ -1,0 +1,120 @@
+﻿@model ARC.PIForm.Model.Entities.AdditionalDetailsEntity
+@{
+    ViewBag.Title = "Additional Details Form";
+}
+
+@using (Html.BeginForm("Create", "AdditionalDetails"))
+{
+    <input id="nagvigateUrl" name="nagvigateUrl" type="hidden" />
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-heading">ADDITIONAL DETAILS</p>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                @Html.HiddenFor(model => model.AdditionalDetailsEntityId)
+                @{ var travelList = new SelectList(new List<SelectListItem>
+                               {
+                                   
+                                   new SelectListItem {Text = "Long Term", Value = "Long Term"},
+                                   new SelectListItem {Text = "Short Term", Value = "Short Term"}
+                               }, "Value", "Text"); }
+                <table style="width: 100%;" id="tblAdditionalDetails">
+                    <tr>
+                        <td width="55%">Have you been denied Visa to any country? <br /> If yes, please provide details</td>
+                        <td width="5%" style="text-align: center">@Html.RadioButtonFor(model => model.VisaDenial, "true", new { @class = "rbAdditionDetails" }) Yes</td>
+                        <td width="10%" style="text-align: center">@Html.RadioButtonFor(model => model.VisaDenial, "false", new { @class = "rbAdditionDetails" }) No</td>
+                        <td width="35%">
+                            @Html.TextBoxFor(model => model.VisaDenialDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.VisaDenialDetails)
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Have you worked on overseas assignment? <br />
+                            If Yes, provide details on countries visited and type of Visas held
+                        </td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.OverseasAssignment, "true", new { @class = "rbAdditionDetails" }) Yes</td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.OverseasAssignment, "false", new { @class = "rbAdditionDetails" }) No</td>
+                        <td>
+                            @Html.TextBoxFor(model => model.OverseasAssignmentDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.OverseasAssignmentDetails)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Do you have any relative/friend employed at eMids? <br />
+                            If Yes, his/her name along with division/location.
+                        </td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.EmidsFriendsRelatives, "true", new { @class = "rbAdditionDetails" }) Yes</td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.EmidsFriendsRelatives, "false", new { @class = "rbAdditionDetails" }) No</td>
+                        <td>
+                            @Html.TextBoxFor(model => model.EmidsFriendsRelativesDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.EmidsFriendsRelativesDetails)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 450px;">
+                            Have you suffered from any illness/surgery/accident in the last five years?  <br />
+                            If Yes, provide illness/surgery/accident details.
+                        </td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.Illness, "true", new { @class = "rbAdditionDetails" }) Yes</td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.Illness, "false", new { @class = "rbAdditionDetails" }) No</td>
+                        <td>
+                            @Html.TextBoxFor(model => model.IllnessDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.IllnessDetails)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Have you ever been arrested, prosecuted or convicted for any criminal offense, other than minor traffic offenses?   <br />
+                            If Yes, furnish details including type of offense and conviction.
+                        </td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.Prosecution, "true", new { @class = "rbAdditionDetails" }) Yes</td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.Prosecution, "false", new { @class = "rbAdditionDetails" }) No</td>
+                        <td>
+                            @Html.TextBoxFor(model => model.ProsecutionDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.ProsecutionDetails)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Are you willing to travel abroad? <br />
+                            If No, specify the reason.
+                        </td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.TravelAbroad, "true", new { @class = "rbAdditionDetails" }) Yes</td>
+                        <td style="text-align: center">@Html.RadioButtonFor(model => model.TravelAbroad, "false", new { @class = "rbAdditionDetails" }) No</td>
+                        <td>
+                            @Html.TextBoxFor(model => model.TravelAbroadDetails, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.TravelAbroadDetails)
+                            @Html.DropDownListFor(model => model.TravelAbroadDuration, travelList, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.TravelAbroadDuration)
+                        </td>
+                    </tr>
+                    @*<tr>
+                            <td>
+                                If Yes, Select the option:
+                            </td>
+                            <td colspan="2" style="width: 100px; text-align: center">@Html.DropDownListFor(model => model.TravelAbroadDuration, travelList, new { @class = "form-control" })</td>
+                            <td></td>
+                        </tr>*@
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="content-box">
+        <div class="row">
+            <div class="col-md-6">
+                <input type="submit" value="Save" name="btnClick" class="btn btn-submit" />
+            </div>
+            <div class="col-md-6" style="text-align:right">
+                <input type="submit" value="Previous" name="btnClick" class="btn btn-nav" id="btnNavPrevious" />
+                <input type="submit" value="Next" name="btnClick" class="btn btn-nav" id="btnNavNext" />
+            </div>
+        </div>
+    </div>
+}
+@section scripts{
+    <script src="~/Scripts/CustomJs/PIF-AdditionalDetails.js"></script>
+}

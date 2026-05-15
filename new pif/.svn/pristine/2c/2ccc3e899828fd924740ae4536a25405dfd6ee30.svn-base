@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/themes/base/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .FaqStyle {
+            position: absolute !important;
+            top: 18%;
+            left: 3%;
+            height: 427px;
+            width: 805px !important;
+            background-color: rgba(60, 60, 60, 0.5);
+            border-radius: 10px;
+            font-size: 18px;
+            padding: 15px;
+            overflow-y: scroll;
+        }
+        /* width */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        /* Track */
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        /* Handle */
+        ::-webkit-scrollbar-thumb {
+            background: #0D0359;
+        }
+
+        .landing-content {
+            top: 31% !important;
+            left: 67% !important;
+        }
+
+        .infoIcon {
+            float: right !important;
+            top: 23%;
+            font-size: 30px;
+            width: 55px !important;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo"></div>
+        <div class="header-content">
+            <div class="col-md-1 infoIcon" data-toggle="modal" data-target="#infoModal" title="Instructions" style="cursor: pointer;">
+                <i class="fa fa-info-circle" aria-hidden="true" style="color: #015a82;"></i>
+            </div>
+            <div class="title">
+                <h1>Personal Information Form <img src="~/Images/person.png" /></h1>
+            </div>
+            @if (Session["CandidateRejectedComments"] != "")
+            {
+                <div class="alignleft">
+                    <img src="~/Images/rejected-comments.png" title="Rejected Comments: @Session["CandidateRejectedComments"]" class="rejected-comments" />
+                </div>
+            }
+        </div>
+    </div>
+    <div class="left-sidemenu">
+        <ul id="pif-menu">
+            <li link-name="pifForm" class="@(ViewContext.RouteData.Values["controller"].ToString() == "PersonalInfo" && ViewContext.RouteData.Values["action"].ToString() == "Create" ? "active" : "")">
+                <a nav-link="/PersonalInfo/Create" href="javascript:void(0)">
+                    <img src="~/Images/pi.svg" class="nav-img" />Personal Information
+                </a>
+            </li>
+            <li link-name="documentdetails" class="@(ViewContext.RouteData.Values["controller"].ToString() == "DocumentDetails" && ViewContext.RouteData.Values["action"].ToString() == "Create" ? "active" : "")">
+                <a nav-link="/DocumentDetails/Create" href="javascript:void(0)">
+                    <img src="~/Images/document.svg" class="nav-img" />Document Details
+                </a>
+            </li>
+            <li link-name="review" class="@(ViewContext.RouteData.Values["controller"].ToString() == "PersonalInfo" &&  ViewContext.RouteData.Values["action"].ToString() == "Details" ? "active" : "")">
+                <a nav-link="/PersonalInfo/Details" details="javascript:void(0)">
+                    <img src="~/Images/Review.svg" class="nav-img" />Review
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="content">
+        <input id="hdnResponseMessage" type="hidden" value="@TempData["ResponseMessage"]" />
+        @RenderBody()
+    </div>
+    <!-- navigation confirmation popup-->
+    <div class="modal fade" tabindex="-1" role="dialog" id="navigation-modal" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    @*<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
+                    <h4 class="modal-title">Alert</h4>
+                </div>
+                <div class="modal-body">
+                    <p>Do you want to leave this page without saving?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-submit" onclick="navigatetoURL()">Yes</button>
+                    <button type="button" class="btn btn-nav" data-dismiss="modal">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Response message popup-->
+    <div class="modal fade" tabindex="-1" role="dialog" id="response-message-modal" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Message</h4>
+                </div>
+                <div class="modal-body">
+                    <p id="popup-messge"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/PIF")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+
+<!-- Modal info Pop Up -->
+
+<div class="modal fade" role="dialog" id="infoModal">
+    <div class="modal-dialog" role="document" style="width:950px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="actionHeader">Instructions</h4>
+            </div>
+            <div class="modal-body" style="font-size:14px;">
+                <p style=" text-align: left; font-weight: bold; font-size: 14px;">
+                    Please read the following instructions before proceeding with filling the form. The form will take approx. 25 mins to fill. <i>(Assuming you have all the documents and necessary information handy!)</i>
+                </p>
+                <div style="text-align: left; font-size: 14px; font-style: italic;">
+                    <ol type="1" style="padding:12px;">
+                        <li>All the fields marked with an “Asterix - *” are mandatory and cannot be left blank</li>
+                        <li>The list of documents that are required for you to upload are listed below</li>
+                        <li>All documents must be in original format to scan and upload</li>
+                        <li>The scanned documents should be in a clear and readable format to use for your Background Verification (BGV)</li>
+                        <li>
+                            Documents must be saved in .pdf or .doc or .docx or .png or .jpg or .jpeg format
+                            <ol type="a">
+                                <li>
+                                    <b>Education</b>
+                                    <ul type="disc">
+                                        <li>10th Mark sheet</li>
+                                        <li>12th Mark sheet</li>
+                                        <li>Graduation OR Diploma – Consolidated Mark sheet or semester wise mark sheet + Convocation certification or Provisional certificate (in case the convocation certificate is not available)</li>
+                                        <li>Masters (if applicable) - Consolidated Mark sheet or semester wise mark sheet + Convocation certification or Provisional certificate (in case the convocation certificate is not available)</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>Employment – Last 2 Employment Documents</b>
+                                    <ul type="disc">
+                                        <li>Resignation acceptance of the current employment (prior to joining emids)</li>
+                                        <li>Appointment OR Offer Letter</li>
+                                        <li>Service Letter/ Relieving / Experience (All documents, if available else anyone document which clearly calls out the Date of Joining and Last Working Day)</li>
+                                        <li>Last 2 months payslips</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>ID & Address Proof - Current and Permanent</b>
+                                    <ul type="disc">
+                                        <li>Passport</li>
+                                        <li>PAN Card </li>
+                                        <li>Aadhaar card</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>Picture</b>
+                                    <ul type="disc">
+                                        <li>Must be with a white background (ONLY)</li>
+                                        <li>Head should take 70-80% of the photo</li>
+                                        <li>The picture should be a recent one and have clarity</li>
+                                        <li>Size to be uploaded – 120X120 pixels</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>References – Where Applicable</b>
+                                    <ul type="disc">
+                                        <li>Name with designation</li>
+                                        <li>Email ID</li>
+                                        <li>Working contact numbers</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>Letter of Authorisation* – manually signed, scanned and uploaded  (*this document is mandatory)</li>
+                        <li>You can save the form at any stage and come back to continue keying in your inputs, within the stipulated timeline</li>
+                        <li>We strongly urge you to read and verify all the details once again before submitting the form, as your record gets created basis the information submitted. Incorrect details will lead to incorrect BGV and delay in the entire offer and on-boarding process</li>
+                        <li>In case you need any clarification to key in the information, do reach out to <a href="mailto:T&CManagedServices@emids.com" style="color: #f38027; font-weight: bold; ">T&CManagedServices@emids.com</a> and we would be happy to help</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

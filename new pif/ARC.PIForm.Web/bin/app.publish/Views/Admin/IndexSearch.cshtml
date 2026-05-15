@@ -1,0 +1,214 @@
+﻿@using ARC.PIForm.Model;
+@{
+       
+}
+<div class="row">
+        <div class="col-md-12">
+            <table id="adminGridTable" class="table table-bordered ">
+                <thead id="thd-id">
+                    <tr>
+                        <th>Candidate Name
+                        </th>
+                        <th>Email Address
+                        </th>
+                        <th>Created Date
+                        </th>
+                        <th>Status
+                        </th>
+                        <th>Action
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="tbdy-id">
+                    @if (Model.Count > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+
+                        <input type="hidden" id="GridTotalRowCount" value="@TempData["totalRowCount"].ToString()" />
+                            if (TempData["GridActivePageIndex"] != null)
+                            {
+                        <input type="hidden" id="GridActivePageIndex" value="@TempData["GridActivePageIndex"].ToString()"/>
+                        
+                            }
+                            else
+                            {
+                        <input type="hidden" id="GridActivePageIndex" value="1" />
+                            }
+                        <tr>
+                            <td>
+                                @item.CandidateName
+                            </td>
+                            <td>
+                                @item.CandidateEmail
+                            </td>
+                            <td>
+                                @item.CreatedDate.ToString("MM/dd/yyyy")
+                            </td>
+                            <td>
+                                @item.Status
+                            </td>
+                            @if (item.Status == "EmployeeCreated")
+                            {
+                                <td>
+                                    <a style="margin-right:2px;" candidateId="@item.CandidateId" class="viewCandidateAllDetails">View</a>
+                                    <a class="downloadCandidateDetails" candidateId="@item.CandidateId" >Download</a>
+                                    <a style="color:green;" class="createdEmpDetails" candidateId="@item.CandidateId" >Employee Created</a>
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <a style="margin-right:2px;" candidateId="@item.CandidateId" class="viewCandidateAllDetails">View</a>
+                                    <a class="downloadCandidateDetails" candidateId="@item.CandidateId" >Download</a>
+                                    <a class="empPopUpInsertCandidateDetails" candidateId="@item.CandidateId" >Create Employee</a>
+                                </td>
+                            }
+                        </tr>                                    
+                        
+                        }
+                    }
+
+                    else
+                    {
+                        <tr>
+                            <td colspan="7">
+                                <input type="hidden" id="GridTotalRowCount" value="1" />
+                                <input type="hidden" id="GridActivePageIndex" value="1" />
+                                No record found
+                            </td>
+                        </tr>
+               
+                    }
+                </tbody>
+            </table>           
+        </div>
+    </div>
+
+<script type="text/javascript">
+        $(function () {
+
+            if (parseInt($("#GridTotalRowCount").val()) > 0) {
+                paginateGrid();
+            }
+
+
+            function paginateGrid() {
+                console.log($("#GridTotalRowCount").val());
+                $("#paginateGrid_ID").paginate({
+                    count: $("#GridTotalRowCount").val(),
+                    start: $("#GridActivePageIndex").val(),
+                    display: 2,
+                    border: false,
+                    text_color: '#58585b',
+                    background_color: '#f1f1f2',
+                    text_hover_color: '#ffffff',
+                    background_hover_color: '#2e6da4',
+                    images: false,
+                    mouse: 'press',
+                    onChange: function (page) {
+                        refreshGrid(page);
+                    }
+                });
+            };
+
+            function refrehSpecificPage() {
+                var page = $("#paginateGrid_ID").find('.jPag-current').html();
+                refreshGrid(page);
+            }
+
+            function reFreshSpecificGrid() {
+                var tablecount = $("#tbdy-id tr").length;
+                if (tablecount == 1) {
+                    refreshGrid(1);
+                }
+                else {
+                    refreshGrid($("#paginateGrid_ID").find('.jPag-current').html());
+                }
+            }
+
+            $('#ddlStatus').change(function () {               
+                refreshGrid(1);
+            });
+
+            function refreshGrid(pageIndex) {
+         
+                var ddlStatus = $('#ddlStatus :selected').text();
+                             
+                var empname = $("#txtName").val();
+                var employeemailID = $("#txtEmailAddress").val();
+
+                var sDate = $('#txtFromDate').val();
+                var eDate = $('#txtToDate').val();
+
+                if (!empname) {
+                    empname = "";
+                }
+                
+                $.ajax({
+                    type: "GET",
+                    url: "/Admin/FilteredData?page=" + pageIndex + "&name=" + empname + "&email=" + employeemailID + "&status=" + ddlStatus + "&sDate=" + sDate + "&eDate=" + eDate,
+                    dataType: 'html',
+                    success: function (data) {
+                        debugger;                       
+                        $("#adminGridTable").replaceWith(data);
+                        paginateGrid();
+
+                    },
+                    error: function (xhr, status, error) {
+                        alert(error);
+                    }
+                });               
+            };
+        });
+        $(".viewCandidateAllDetails").on("click", function () {
+            var candidateId = $(this).attr('candidateId');
+            window.location.href = "/Piform/Details?id=" + candidateId;
+        })
+
+        $(".downloadCandidateDetails").on("click", function () {
+            var candidateId = $(this).attr('candidateId');
+            window.location.href = "/Piform/DownloadCandidateBVG?candidateId=" + candidateId;
+        })
+        $(".empPopUpInsertCandidateDetails").on("click", function () {
+            var candidateId = $(this).attr('candidateId');
+            $("#hdnCandidateId").val(candidateId);
+            //var data = '';
+            //$("#empcreate-body").html(data);
+            $("#pif-details-empcreate").modal("show");
+        })
+
+        $("#empMasterInsertCandidateDetails").on("click", function () {
+            var candidateId = $("#hdnCandidateId").val();
+            var empLocation = $("#ddlemplocation_create :selected").text();
+            var empType = $("#ddlempType_create :selected").text();
+            var prfxempLocation = $("#ddlemplocation_create").val();
+            var prfxempType = $("#ddlempType_create").val();
+            var prefix = prfxempLocation + prfxempType;
+            //window.location.href = "/Admin/CreateEmployeeInEmpMaster?candidateId=" + candidateId + "&empType=" + empType + "&location=" + empLocation + "&prefix=" + prefix;
+
+            $.ajax({
+                type: "POST",
+                url: "/Admin/CreateEmployeeInEmpMaster?candidateId=" + candidateId + "&empType=" + empType + "&location=" + empLocation + "&prefix=" + prefix,
+                dataType: 'json',
+                success: function (data) {
+                    if (data == "success") {
+                        $("#pif-details-empcreate").modal("hide");
+                        $("#pif-details-empcreate-success").modal("show");
+                    }
+                    else {
+                        $("#pif-details-empcreate").modal("hide");
+                        $("#pif-details-empcreate-fail").modal("show");
+                    }
+                    //Bind marketing Details to texboxes   
+
+                },
+                error: function (xhr, status, error) {
+                    alert(error);
+                }
+            });
+
+
+
+        })
+    </script>

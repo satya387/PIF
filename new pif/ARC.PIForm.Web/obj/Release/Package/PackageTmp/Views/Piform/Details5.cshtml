@@ -1,0 +1,1068 @@
+﻿@using ARC.PIForm.Model.Entities
+@model CandidateViewModel
+@{
+    ViewBag.Title = "Final Submit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .underline:hover {
+        text-decoration: underline !important;
+    }
+</style>
+@if (Model.PIFCanidateValidation != null && Model.PIFCanidateValidation.Count > 0)
+{
+    <div class="content-box">
+        <div class="row">
+            <ul>
+                @foreach (var tabMessage in Model.PIFCanidateValidation)
+                {
+                    <li class="field-validation-error">@tabMessage.TabMessage</li>
+                }
+            </ul>
+        </div>
+    </div>
+}
+
+<div class="content-box">
+    <div class="row">
+        <p class="col-md-12 content-heading">REVIEW</p>
+        @*<p title="@ViewBag.Comments">i</p>*@
+    </div>
+    <div class="row">
+        <p class="col-md-12 content-sub-heading">PERSONAL INFORMATION</p>
+    </div>
+    <div id="divPersonalDetails">
+        <div class="row">
+            <div class="col-md-12">
+                <label>Full Name:</label>
+                @Model.PersonalInformationEntity.Prefix
+                @Model.PersonalInformationEntity.FirstName
+                @Model.PersonalInformationEntity.MiddleName
+                @Model.PersonalInformationEntity.LastName
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label>Blood Group:</label>
+                @Model.PersonalInformationEntity.BloodGroup
+            </div>
+            <div class="col-md-3">
+                <label>Gender: </label>
+                @Model.PersonalInformationEntity.Gender
+            </div>
+            <div class="col-md-3">
+                <label>Marital Status:</label>
+                @Model.PersonalInformationEntity.MaritalStatus
+            </div>
+            <div class="col-md-3">
+                <label>Anniversary: </label>
+                @(Model.PersonalInformationEntity.AnniversaryDate != null ? Convert.ToDateTime(Model.PersonalInformationEntity.AnniversaryDate).ToString("MM/dd/yyyy") : "")
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label>Date of Birth:</label>
+                @(Model.PersonalInformationEntity.BirthDate != null ? Convert.ToDateTime(Model.PersonalInformationEntity.BirthDate).ToString("MM/dd/yyyy") : "")
+            </div>
+            @*<div class="col-md-3">
+                    <label>Place of Birth (City/Town):</label>
+                    @Model.PersonalInformationEntity.PlaceOfBirth
+                </div>*@
+            <div class="col-md-3">
+                <label>National Identifier Type:</label>
+                @Model.PersonalInformationEntity.National_identifier_Type
+            </div>
+            <div class="col-md-3">
+                <label>National Identifier Number:</label>
+                @ViewData.Model.PersonalInformationEntity.NationalIdentifierNumber
+            </div>
+            <div class="col-md-3">
+                <label>Experience before emids (in months):</label>
+                @(string.IsNullOrEmpty(Model.PersonalInformationEntity.WorkExperience) == true ? "0" : Model.PersonalInformationEntity.WorkExperience)
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label>Highest Qualification:</label>
+                @Model.PersonalInformationEntity.HighestQualification
+            </div>
+            <div class="col-md-3">
+                <label>Citizenship:</label>
+                @Model.PersonalInformationEntity.Citizenship
+            </div>
+            <div class="col-md-3">
+                <label>Worker Permit:</label>
+                @Model.PersonalInformationEntity.WorkerPermit
+            </div>
+            <div class="col-md-3">
+                <label>Place of Birth:</label>
+                @Model.PersonalInformationEntity.PlaceOfBirth
+            </div>
+        </div>
+        <div class="row">
+            <label class="col-md-3">National Identifier Documents: </label>
+            <div class="col-md-9">
+                @if (Model.Documents.NationalIndentifiesList != null && Model.Documents.NationalIndentifiesList.Count > 0)
+                {
+                    foreach (var file in Model.Documents.NationalIndentifiesList)
+                    {
+                        <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                    }
+                }
+                else
+                {
+                    <span>No documents found.</span>
+                }
+            </div>
+        </div>
+        <div class="row">
+            <label class="col-md-3">CV Document:</label>
+            <div class="col-md-9">
+                @if (Model.Documents.CVFileList != null && Model.Documents.CVFileList.Count > 0)
+                {
+                    foreach (var file in Model.Documents.CVFileList)
+                    {
+                        <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                    }
+                }
+                else
+                {
+                    <span>No documents found.</span>
+                }
+            </div>
+        </div>
+        <div class="row">
+            <label class="col-md-3">Govt photo id proof Documents: </label>
+            <div class="col-md-9">
+                @if (Model.Documents.PhotoIdFilesList != null && Model.Documents.PhotoIdFilesList.Count > 0)
+                {
+                    foreach (var file in Model.Documents.PhotoIdFilesList)
+                    {
+                        <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                    }
+                }
+                else
+                {
+                    <span>No documents found.</span>
+                }
+            </div>
+        </div>
+        <br />
+    </div>
+</div>
+<div class="content-box">
+    <div class="row">
+        <p class="col-md-12 content-sub-heading">CONTACT INFORMATION</p>
+    </div>
+    <div id="divContactDetails">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Email Address:</label>
+                @Model.ContactInfoEntity.EmailAddress
+            </div>
+            <div class="col-md-3">
+                <label>Mobile Number:</label>
+                @Model.ContactInfoEntity.MobileNumberPrefix @Model.ContactInfoEntity.MobileNumber
+            </div>
+            @*<div class="col-md-3">
+                    <label>Landline Contact:</label>
+                    @Model.ContactInfoEntity.LandlineContact
+                </div>*@
+            <div class="col-md-3">
+                <label>Emergency Phone Number:</label>
+                @Model.ContactInfoEntity.EmergencyNumberPrefix @Model.ContactInfoEntity.EmergencyContact
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <p class="col-md-12 content-sub-heading">Working Location</p>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <label>Address:</label>
+                @Model.ContactInfoEntity.CurrentAddress.Address
+            </div>
+            @*<div class="col-md-2">
+                    <label>To Date:</label>
+                    @Model.ContactInfoEntity.CurrentAddress.ToDate
+                </div>*@
+        </div>
+        <div class="row">
+            <div class="col-md-2">
+                <label>City/Town:</label>
+                @Model.ContactInfoEntity.CurrentAddress.City
+            </div>
+            <div class="col-md-2">
+                <label>State:</label>
+                @Model.ContactInfoEntity.CurrentAddress.State
+            </div>
+            <div class="col-md-2">
+                <label>Country:</label>
+                @Model.ContactInfoEntity.CurrentAddress.Country
+            </div>
+            <div class="col-md-2">
+                <label>Pincode:</label>
+                @Model.ContactInfoEntity.CurrentAddress.PinCode
+            </div>
+            <div class="col-md-4">
+                <label>Landmark:</label>
+                @Model.ContactInfoEntity.CurrentAddress.Landmark
+            </div>
+        </div>
+        @*<div class="row">
+                <label class="col-md-3">Electricity Bill Documents:</label>
+                <div class="col-md-9">
+                    @if (Model.Documents.EBFileList != null && Model.Documents.EBFileList.Count > 0)
+                    {
+                    foreach (var file in Model.Documents.EBFileList)
+                    {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                    }
+                    }
+                    else
+                    {
+                    <span>No documents found.</span>
+                    }
+                </div>
+            </div>*@
+        <br />
+        <div class="row">
+            <p class="col-md-12 content-sub-heading">PRIMARY ADDRESS</p>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <label>Address:</label>
+                @Model.ContactInfoEntity.PermanentAddress.Address
+            </div>
+            @*<div class="col-md-2">
+                    <label>From Date:</label>
+                    @Model.ContactInfoEntity.PermanentAddress.FromDate
+                </div>
+                <div class="col-md-2">
+                    <label>To Date:</label>
+                    @Model.ContactInfoEntity.PermanentAddress.ToDate
+                </div>*@
+        </div>
+        <div class="row">
+            <div class="col-md-2">
+                <label>City/Town:</label>
+                @Model.ContactInfoEntity.PermanentAddress.City
+            </div>
+            <div class="col-md-2">
+                <label>State:</label>
+                @Model.ContactInfoEntity.PermanentAddress.State
+            </div>
+            <div class="col-md-2">
+                <label>Country:</label>
+                @Model.ContactInfoEntity.PermanentAddress.Country
+            </div>
+            <div class="col-md-2">
+                <label>Pincode:</label>
+                @Model.ContactInfoEntity.PermanentAddress.PinCode
+            </div>
+            <div class="col-md-4">
+                <label>Landmark:</label>
+                @Model.ContactInfoEntity.PermanentAddress.Landmark
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.AccountMenu.DisplayEducationTab)
+{
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-sub-heading">EDUCATIONAL DETAILS</p>
+        </div>
+        <div class="row">
+            <div class="educationDetails">
+                @if (Model != null && Model.EducationEntities != null && Model.EducationEntities.Count() > 0)
+                {
+                    foreach (var eduction in Model.EducationEntities)
+                    {
+                        int i = 0;
+                        <div class="eductionSection col-md-12">
+                            <div class="accordion">
+                                <div class="panel-title">
+                                    @eduction.Course - @eduction.Specialization
+                                </div>
+                                <div class="accordian-edit">
+                                    &nbsp
+                                </div>
+                            </div>
+
+                            <div class="education-panel" style="margin-left:25px">
+                                <div class="row">
+                                    <div class="col-md-3 right-align"> <label>Course Duration:</label></div>
+                                    <div class="col-md-4">
+                                        <p class="panel-data">
+                                            @eduction.CourseStartDate - @(eduction.CourseEndDate == null ? "Not Specified" : @eduction.CourseEndDate)
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 right-align"> <label>Name & Address of University/Board:</label></div>
+                                    <div class="col-md-3">
+                                        <p class="panel-data">@eduction.UniversityName</p>
+                                        <p class="panel-data">@eduction.UniversityAddress</p>
+
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    @{
+                                        var list = Model.Documents.OtherEducationFileList;
+                                        var educationType = "Other Education Marks card";
+                                        switch (eduction.EducationCategory)
+                                        {
+                                            case "BE":
+                                                list = Model.Documents.BEFileList;
+                                                educationType = "Bachelors Marks card and Degree Certificate";
+                                                break;
+                                            case "Tenth":
+                                                list = Model.Documents.TenthFileList;
+                                                educationType = "10th Marks card";
+                                                break;
+                                            case "Twelveth":
+                                                list = Model.Documents.TwelthFileList;
+                                                educationType = "12th Marks card";
+                                                break;
+                                            case "Higher":
+                                                list = Model.Documents.HigherFileList;
+                                                educationType = "Masters Marks card and Degree Certificate";
+                                                break;
+                                            case "Diploma":
+                                                list = Model.Documents.DiplomaFileList;
+                                                educationType = "Diploma Marks card";
+                                                break;
+
+                                            default: break;
+                                        }
+                                    }
+
+                                    <div class="col-md-3 right-align">
+                                        <label>@educationType:</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @{
+
+                                            if (list != null)
+                                            {
+                                                foreach (var file in list.Where(m => m.MidwayDocumentDetailsId == eduction.CandidateEducationDetailsId))
+                                                {
+                                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                                    string fileName;
+                                                    if (count > 60)
+                                                    {
+                                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                                    }
+                                                    else
+                                                    {
+                                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                                    }
+                                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a><br />
+                                                }
+                                            }
+
+                                        }
+
+                                    </div>
+
+                                    <div>
+                                        @{
+                                            if (Model.Documents.CertificateEducationFileList != null)
+                                            {
+                                                foreach (var file in Model.Documents.CertificateEducationFileList.Where(m => m.MidwayDocumentDetailsId == eduction.CandidateEducationDetailsId))
+                                                {
+                                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                                    string fileName;
+                                                    if (count > 30)
+                                                    {
+                                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 30) + "...";
+                                                    }
+                                                    else
+                                                    {
+                                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                                    }
+                                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a><br />
+                                                }
+                                            }
+                                        }
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        i++;
+
+                    }
+                }
+                else
+                {
+                    <div class="col-md-12">No records found.</div>
+                }
+            </div>
+        </div>
+        <div class="row">
+            <label class="col-md-12">Training(s) Attended</label>
+        </div>
+        <div class="row">
+            <div class="trainingDetails">
+                @if (Model != null && Model.TrainingsEntities != null && Model.TrainingsEntities.Count() > 0)
+                {
+                    int i = 0;
+                    foreach (var training in Model.TrainingsEntities)
+                    {
+
+                        <div class="trainingSection col-md-12">
+                            <div class="accordion">
+                                <div class="panel-title">
+                                    @training.TrainingsAttended
+                                </div>
+                                <div class="accordian-edit">
+                                    &nbsp
+                                </div>
+
+                            </div>
+                            <div class="training-panel">
+                                <div class="row">
+                                    <div class="col-md-3 right-align"><label>Institute / Organization Name:</label></div>
+                                    <div class="col-md-4">@training.InstituteName</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 right-align"> <label>Institute / Organization Location:</label></div>
+                                    <div class="col-md-4"> @training.Institute</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 right-align"> <label>Training Duration:</label></div>
+                                    <div class="col-md-4"> @training.TrainingFromDate -  @(training.TrainingToDate == null ? "Not Specified" : training.TrainingToDate)  </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <div class="col-md-12">No records found.</div>
+                }
+            </div>
+
+        </div>
+    </div>
+}
+
+@if (Model.AccountMenu.DisplayEmploymentTab)
+{
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-sub-heading">PREVIOUS EMPLOYMENT DETAILS</p>
+        </div>
+        <div class="row">
+            <label class="col-md-12">Present & Previous Employment Details</label>
+        </div>
+        <div class="row">
+            <div class="employementDetails">
+                @if (Model != null && Model.PreviousEmploymentEntities != null && Model.PreviousEmploymentEntities.Count() > 0)
+                {
+                    int i = 0;
+                    foreach (var employement in Model.PreviousEmploymentEntities)
+                    {
+                        <div class="employementSection col-md-12">
+                            <div class="accordion">
+                                <div class="panel-title">  @employement.OrganizationName</div>
+                                <div class="accordian-edit">
+                                    &nbsp
+                                </div>
+                            </div>
+
+                            <div class="employement-panel">
+                                <div class="row">
+                                    <div class="col-md-3 right-align"> <label>Last Held Designation:</label></div>
+                                    <div class="col-md-3">
+                                        <p class="panel-data">@employement.Designation</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 right-align"> <label>Employee Code:</label></div>
+                                    <div class="col-md-3">
+                                        <p class="panel-data">@employement.EmployeeCode</p>
+                                    </div>
+                                    <div class="col-md-3 right-align"> <label>Duration:</label></div>
+                                    <div class="col-md-3">
+                                        <p class="panel-data">@employement.EmploymentStartDate - @(employement.EmploymentEndDate == null ? "Not Specified" : employement.EmploymentEndDate) </p>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-3 right-align"> <label>Company Board Line:</label></div>
+                                    <div class="col-md-3">
+                                        <p class="panel-data">@employement.HumanResourceContact</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 right-align">
+                                        <label>Documents(Offer Letter/ Appointment Letter):</label>
+                                    </div>
+                                    <div class="col-md-3">
+
+                                        @{
+                                            if (Model.Documents.ApointmentLetterFileList != null)
+                                            {
+                                                foreach (var file in Model.Documents.ApointmentLetterFileList.Where(m => m.MidwayDocumentDetailsId == employement.CandidateEmploymentDetailsId))
+                                                {
+                                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                                    string fileName;
+                                                    if (count > 30)
+                                                    {
+                                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 30) + "...";
+                                                    }
+                                                    else
+                                                    {
+                                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                                    }
+                                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a><br />
+                                                }
+                                            }
+                                        }
+                                    </div>
+                                    <div class="col-md-3 right-align">
+                                        <label>Documents(Service Letter/ Relieving / Experience Letter):</label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        @{
+                                            if (Model.Documents.ServiceLetterFileList != null)
+                                            {
+                                                foreach (var file in Model.Documents.ServiceLetterFileList.Where(m => m.MidwayDocumentDetailsId == employement.CandidateEmploymentDetailsId))
+                                                {
+                                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                                    string fileName;
+                                                    if (count > 30)
+                                                    {
+                                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 30) + "...";
+                                                    }
+                                                    else
+                                                    {
+                                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                                    }
+                                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a><br />
+                                                }
+                                            }
+                                        }
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        i++;
+
+                    }
+                }
+                else
+                {
+                    <div class="col-md-12">No records found.</div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.AccountMenu.DisplayReferenceTab)
+{
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-sub-heading">REFERENCES </p>
+        </div>
+        @if (Model.Referencesess != null && Model.Referencesess.Count() > 0)
+        {
+            int i = 1;
+            foreach (var reference in Model.Referencesess)
+            {
+                <div class="row">
+                    <div class="referenceSection col-md-12">
+                        <div class="accordion">
+                            <div class="panel-title" style="margin-top:3px;">  Professional References @i - @reference.Reference1.Organization</div>
+                            <div class="accordian-edit">
+                                &nbsp;
+                            </div>
+
+                        </div>
+                        <div class="reference-panel col-md-12">
+                            <div class="row">
+                                <div class="panel-sub-title col-md-12">Reference 1 <span style="font-style:italic;">(preferably your last Reporting Manager or someone from your team)</span></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-2 right-align"> <label>Name:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.Name</p>
+                                </div>
+                                @*<div class="col-md-2 right-align"> <label>Duration of Association:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference1.FromDate @(!string.IsNullOrEmpty(reference.Reference1.ToDate) ? "-" : "") @reference.Reference1.ToDate</p>
+                                    </div>*@
+                                <div class="col-md-2 right-align"> <label>Mobile:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.Mobile</p>
+                                </div>
+                                <div class="col-md-2 right-align"> <label>Designation:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.Designation</p>
+                                </div>
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-2 right-align"> <label>Official Email:</label></div>
+                                <div class="col-md-2">
+                                    <p class="panel-data">@reference.Reference1.Email</p>
+                                </div>
+                                @*<div class="col-md-2 right-align"> <label>Alternate Number:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference1.AlternateNumber</p>
+                                    </div>*@
+                            </div>
+                            @*<div class="row">
+                                    <div class="panel-sub-title col-md-12">Reference 2 <span style="font-style:italic;">(preferably your last Reporting Manager or someone from your team)</span></div>
+                                </div>*@
+
+                            @*<div class="row">
+                                    <div class="col-md-2 right-align"> <label>Name:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference2.Name</p>
+                                    </div>
+                                    <div class="col-md-2 right-align"> <label>Duration of Association:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference2.FromDate @(!string.IsNullOrEmpty(reference.Reference2.ToDate) ? "-" : "") @reference.Reference2.ToDate</p>
+                                    </div>
+                                    <div class="col-md-2 right-align"> <label>Mobile:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference2.Mobile</p>
+                                    </div>
+                                    <div class="col-md-2 right-align"> <label>Designation:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference2.Designation</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-2 right-align"> <label>Email:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference2.Email</p>
+                                    </div>
+                                    <div class="col-md-2 right-align"> <label>Alternate Number:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference2.AlternateNumber</p>
+                                    </div>
+                                </div>*@
+
+                            @*Reference3*@
+                            @*<div class="row">
+                                    <div class="panel-sub-title col-md-12">Reference 3 <span style="font-style:italic;">(preferably your last Reporting Manager or someone from your team)</span></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-2 right-align"> <label>Name:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference3.Name</p>
+                                    </div>
+                                    <div class="col-md-2 right-align"> <label>Duration of Association:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference3.FromDate @(!string.IsNullOrEmpty(reference.Reference3.ToDate) ? "-" : "") @reference.Reference3.ToDate</p>
+                                    </div>
+                                    <div class="col-md-2 right-align"> <label>Mobile:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference3.Mobile</p>
+                                    </div>
+                                    <div class="col-md-2 right-align"> <label>Designation:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference3.Designation</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-2 right-align"> <label>Email:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference3.Email</p>
+                                    </div>
+                                    <div class="col-md-2 right-align"> <label>Alternate Number:</label></div>
+                                    <div class="col-md-2">
+                                        <p class="panel-data">@reference.Reference3.AlternateNumber</p>
+                                    </div>
+                                </div>*@
+
+                        </div>
+                    </div>
+                </div>
+                i++;
+            }
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12">No records found.</div>
+            </div>
+        }
+
+    </div>
+}
+<div class="content-box">
+    <div class="row">
+        <p class="col-md-12 content-sub-heading">ADDITIONAL DETAILS </p>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table table-bordered" id="tblAdditonalReview">
+                <tr>
+                    <th style="width: 60%"></th>
+                    <th style="width: 10%; text-align: center"></th>
+                    <th style="width: 30%; text-align: center">Comments</th>
+                </tr>
+                <tr>
+                    <td>
+                        Have you been denied VISA to any country?
+                        <br />
+                        If Yes, please provide details
+                    </td>
+                    <td style="text-align: center">
+                        @( Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.VisaDenial==1) ? "Yes"
+                                    : Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.VisaDenial == 0) ? "No" : "Prefer not to respond")
+                    </td>
+                    <td>@ViewData.Model.AdditionalDetailsEntity.VisaDenialDetails</td>
+                </tr>
+                <tr>
+                    <td>
+                        Have you worked on overseas assignment?
+                        <br />
+                        If Yes, provide details on countries visited and type of visas held
+                    </td>
+                    <td style="text-align: center">
+                        @( Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.OverseasAssignment==1)? "Yes"
+                                    : Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.OverseasAssignment==0) ? "No" : "Prefer not to respond")
+                    </td>
+                    <td>@ViewData.Model.AdditionalDetailsEntity.OverseasAssignmentDetails</td>
+                </tr>
+                <tr>
+                    <td>
+                        Do you have any relative/friend employed at eMids?
+                        <br />
+                        If Yes, his/her name along with division/location.
+                    </td>
+                    <td style="text-align: center">
+                        @( Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.EmidsFriendsRelatives==1 )? "Yes"
+                                    : Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.EmidsFriendsRelatives==0) ? "No" : "Prefer not to respond")
+                    </td>
+                    <td>@ViewData.Model.AdditionalDetailsEntity.EmidsFriendsRelativesDetails</td>
+                </tr>
+                <tr>
+                    <td>
+                        Have you suffered from any illness/surgery/accident in the last five years?
+                        <br />
+                        If Yes, Details.
+                    </td>
+                    <td style="text-align: center">
+                        @( Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.Illness==1 )? "Yes"
+                                    : Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.Illness==0) ? "No" : "Prefer not to respond")
+                    </td>
+                    <td>@ViewData.Model.AdditionalDetailsEntity.IllnessDetails</td>
+                </tr>
+                <tr>
+                    <td>
+                        Have you ever been arrested, prosecuted or convicted for any criminal offense, other than minor traffic offenses?
+                        <br />
+                        If Yes, furnish details including type of offense and conviction.
+                    </td>
+                    <td style="text-align: center">
+                        @( Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.Prosecution==1 )? "Yes"
+                                    : Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.Prosecution==0) ? "No" : "Prefer not to respond")
+                    </td>
+                    <td>@ViewData.Model.AdditionalDetailsEntity.ProsecutionDetails</td>
+                </tr>
+                <tr>
+                    <td>
+                        Are you willing to travel abroad?
+                        <br />
+                        If No, specify the reason.
+                    </td>
+                    <td style="text-align: center">
+                        @( Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.TravelAbroad==1) ? "Yes"
+                                    : Convert.ToBoolean(ViewData.Model.AdditionalDetailsEntity.TravelAbroad==0) ? "No" : "Prefer not to respond")
+                    </td>
+
+                    @if (Convert.ToBoolean(Model.AdditionalDetailsEntity.TravelAbroad == 1))
+                    {
+                        <td>@ViewData.Model.AdditionalDetailsEntity.TravelAbroadDuration</td>
+                    }
+                    else
+                    {
+                        <td>@ViewData.Model.AdditionalDetailsEntity.TravelAbroadDetails</td>
+                    }
+                </tr>
+
+            </table>
+        </div>
+    </div>
+</div>
+<div class="content-box">
+    <div class="row">
+        <div class="col-md-12 content-sub-heading">OTHER DOCUMENTS</div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">WriteUp:</label>
+        <div class="col-md-9">
+            @*@if (Model.Documents.WriteUpFileList != null && Model.Documents.WriteUpFileList.Count > 0)
+                {
+                foreach (var file in Model.Documents.WriteUpFileList)
+                {
+                <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+                }
+                else
+                {
+                <span>No documents found.</span>
+                }*@
+            <a href="javascript:void(0)" onclick="getWriteupsDetails(@ViewBag.CandidateId)" class="action-btn underline">Writeup Details</a>
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Visa Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.VisaList != null && Model.Documents.VisaList.Count > 0)
+            {
+                foreach (var file in Model.Documents.VisaList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">I94 Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.I_94List != null && Model.Documents.I_94List.Count > 0)
+            {
+                foreach (var file in Model.Documents.I_94List)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">I 797 Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.I_797List != null && Model.Documents.I_797List.Count > 0)
+            {
+                foreach (var file in Model.Documents.I_797List)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">SSN Card Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.SsnCardList != null && Model.Documents.SsnCardList.Count > 0)
+            {
+                foreach (var file in Model.Documents.SsnCardList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Signed Offer Letter Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.SignedOfferletterList != null && Model.Documents.SignedOfferletterList.Count > 0)
+            {
+                foreach (var file in Model.Documents.SignedOfferletterList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">I-9 Supporting Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.I_9SupportingdocumentList != null && Model.Documents.I_9SupportingdocumentList.Count > 0)
+            {
+                foreach (var file in Model.Documents.I_9SupportingdocumentList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">W 4 Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.W_4List != null && Model.Documents.W_4List.Count > 0)
+            {
+                foreach (var file in Model.Documents.W_4List)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">State Tax Form Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.StatetaxformList != null && Model.Documents.StatetaxformList.Count > 0)
+            {
+                foreach (var file in Model.Documents.StatetaxformList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Direct Deposit Form Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.DirectDepositformList != null && Model.Documents.DirectDepositformList.Count > 0)
+            {
+                foreach (var file in Model.Documents.DirectDepositformList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <label class="col-md-3">Voided Cheque Document:</label>
+        <div class="col-md-9">
+            @if (Model.Documents.VoidedchequeList != null && Model.Documents.VoidedchequeList.Count > 0)
+            {
+                foreach (var file in Model.Documents.VoidedchequeList)
+                {
+                    <a href="/PIForm/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath&cId=@ViewBag.CandidateID" target="_blank">@file.FileName.Substring(@file.FileName.IndexOf('_') + 1)</a><br />
+                }
+            }
+            else
+            {
+                <span>No documents found.</span>
+            }
+        </div>
+    </div>
+</div>
+<div class="content-box">
+
+    @using (Html.BeginForm("Submit", "Piform"))
+    {
+        if (Model.PIFCanidateValidation.Count == 0)
+        {
+            <div class="row">
+                <div class=" col-md-12">
+                    <label class="checkbox-inline">
+                        @Html.CheckBox("chkDisclaimer", false, new { id = "chkConfirm" }) I hereby declare that my statements in this form and on my resume or documents provided by me to eMids are correct to the best of my knowledge.
+                        I acknowledge and agree that providing any false information may result in termination of my employment.
+                        I give consent to eMids to institute and conduct a background check to verify the information furnished by me in this form.
+                    </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="text" id="txtSubmittedLocation" name="txtSubmittedLocation" class="form-control" placeholder="Place" maxlength="50" />
+                    <span class="field-validation-error" id="errMsg"></span>
+                </div>
+                <div class="col-md-8">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <input type="submit" id="btnSubmit" name="btnSubmit" value="Submit" class="btn btn-submit" disabled />
+                </div>
+                <div class="col-md-6" style="text-align: right">
+                    @Html.ActionLink("Previous", "Create", "DocumentDetails", null, new { @class = "btn btn-nav" })
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-12" style="text-align: right">
+                @Html.ActionLink("Previous", "Create", "DocumentDetails", null, new { @class = "btn btn-nav" })
+            </div>
+        }
+    }
+
+
+</div>
+
+<!-- WriteUp  form popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="WriteUpForm-modal" data-keyboard="false" data-backdrop="static">
+</div>
+
+@section scripts{
+
+    <script type="text/javascript">
+        $(document).on("click", "#btnSubmit", function () {
+            var location = $("#txtSubmittedLocation").val();
+            if ($.trim(location) !== "") {
+                $("#errMsg").text("");
+                return true;
+            } else {
+                $("#errMsg").text("Place is required");
+                return false;
+            }
+        });
+
+        $("#chkConfirm").change(function () {
+            if ($("#chkConfirm").is(':checked')) {
+                $("#btnSubmit").prop('disabled', false);
+            } else {
+                $("#btnSubmit").prop('disabled', true);
+            }
+        });
+
+        $("#txtSubmittedLocation").keypress(function () {
+            $("#errMsg").text("");
+        });
+        function getWriteupsDetails(cadidateId) {
+            debugger
+            AjaxCall.init("/DocumentDetails/CreateWriteupForm", { candidateId: cadidateId });
+            var data = AjaxCall.getData();
+            $("#WriteUpForm-modal").html(data);
+            $("#WriteUpForm-modal").modal();
+            $("#WriteUpForm :input").prop("disabled", true);
+            $("#WriteUpForm label").removeClass("required");
+        }
+    </script>
+}

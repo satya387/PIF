@@ -1,0 +1,534 @@
+﻿@model ARC.PIForm.Model.Entities.ContactInfoEntity
+@{
+    ViewBag.Title = "Contact Information Form";
+}
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<style>
+    #txtprefix {
+        float: left;
+        width: 20%;
+        text-align: center;
+        height: 28px;
+    }
+
+    #txtprefixEmergency {
+        float: left;
+        width: 20%;
+        text-align: center;
+        height: 28px;
+    }
+
+    #txtEmergency {
+        width: 80%;
+        margin: 0 0 0 0px;
+    }
+
+    #txtmobilenumber {
+        width: 80%;
+        margin: 0 0 0 0px;
+    }
+
+
+    .allCurrentAddressDate {
+        background-color: #eeeeee !important;
+    }
+</style>
+
+
+@using (Html.BeginForm("Create", "ContactInfo", FormMethod.Post, new { id = "frmContactInfo", enctype = "multipart/form-data" }))
+{
+    <div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-heading">Contact Information</p>
+        </div>
+        <input id="nagvigateUrl" name="nagvigateUrl" type="hidden" />
+        <div class="row" id="divContactInfo">
+            <div class="form-group">
+                @if (ViewBag.Location == "USA")
+                {
+                    <div class="col-md-3">
+                        @Html.HiddenFor(model => model.CandidateContactId)
+                        <label class="control-label required">Email Address</label>
+                        @Html.TextBoxFor(model => model.EmailAddress, new { @class = "allContactInformation basicMandatoryField form-control", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.EmailAddress)
+                        @Html.HiddenFor(model => Model.EmailAddress)
+                    </div>
+                }
+                else
+                {
+                    <div class="col-md-3">
+                        @Html.HiddenFor(model => model.CandidateContactId)
+                        <label class="control-label required">Email Address</label>
+                        @Html.TextBoxFor(model => model.EmailAddress, new { @class = "allContactInformation basicMandatoryField form-control" })
+                        @Html.ValidationMessageFor(model => model.EmailAddress)
+                        @Html.HiddenFor(model => Model.EmailAddress)
+                    </div>
+                }
+                <div class="col-md-3">
+                    <label class="control-label required">Mobile Number</label>
+                    <div class="form-inline">
+                        @*@Html.TextBoxFor(x => x.MobileNumberPrefix, new { @Value = "+91", @id = "txtprefix", @readonly = "readonly" })*@
+                        @{
+                            var mobileNumberPrefix = new SelectList(
+                            new List<SelectListItem>{
+
+                                                                                                        new SelectListItem {Text = "+1", Value = "+1"},
+                                                                                                        new SelectListItem {Text = "+91", Value = "+91"},
+                                                                                                        new SelectListItem {Text = "+44", Value = "+44"},
+                                                                                                        new SelectListItem {Text = "+54", Value = "+54"},
+                                                                                                        new SelectListItem {Text = "+40", Value = "+40"},
+                                                                                                        new SelectListItem {Text = "+374", Value = "+374"}
+
+}, "Value", "Text");
+            @Html.DropDownListFor(x => x.MobileNumberPrefix, mobileNumberPrefix, new { @Value = "+374", @id = "txtprefix", @class = "optionalContactdetails basicMandatoryField" })
+                        }
+                        @if (Model.IsDisabled == true)
+                        {
+
+                            @Html.TextBoxFor(model => model.MobileNumber, new { @class = "allContactInformation basicMandatoryField form-control required", @id = "txtmobilenumber", @title = "Mobile number and Emergency contact should not be same", @maxlength = "10", @readonly = "readonly" })
+
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => model.MobileNumber, new { @class = "allContactInformation basicMandatoryField form-control required", @id = "txtmobilenumber", @title = "Mobile number and Emergency contact should not be same", @maxlength = "10" })
+
+                        }
+                    </div>
+                    @Html.ValidationMessageFor(model => model.MobileNumber)
+                </div>
+
+
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <p class="col-md-12 content-heading">Emergency Contact Information</p>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">Contact Number</label>
+                    <div class="form-inline">
+                        @Html.DropDownListFor(x => x.EmergencyNumberPrefix, mobileNumberPrefix, new { @Value = "+1", @id = "txtprefixEmergency", @readonly = "readonly", @class = "allContactInformation" })
+                        @Html.TextBoxFor(model => model.EmergencyContact, new { @class = "allContactInformation form-control", @id = "txtEmergency", @title = "Emergency contact should not be same as Mobile Number." })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.EmergencyContact, "", new { @id = "errEmergency" })
+
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Name</label>
+                    @Html.TextBoxFor(model => model.EmergencyName, new { @class = "form-control optionaldetails" })
+                    @Html.ValidationMessageFor(model => model.EmergencyName)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Relationship</label>
+                    @Html.TextBoxFor(model => model.Relationship, new { @class = "form-control optionaldetails" })
+                    @Html.ValidationMessageFor(model => model.Relationship)
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content-box" id="currentAddress">
+        <div class="row">
+            <p class="col-md-12 content-heading">Home Address</p>
+            <p class="col-md-6" style="font-size:14px;">(If this address is not intended for laptop shipment, please click "no" and provide the appropriate shipment address.)</p>
+            @Html.HiddenFor(model => model.CurrentAddress.CandidateAddressId)
+
+        </div>
+        <div class="form-group">
+            <div class="col-md-2" width="10%">
+                @Html.RadioButtonFor(model => model.Shipment, 1, new { @class = "contactinfo", @checked = "checked" }) <label class="control-label" style=" padding-left: 5px; position: absolute; font-size: 15px;">Yes</label>
+            </div>
+            <div class="col-md-2" width="10%">
+                @Html.RadioButtonFor(model => model.Shipment, 0, new { @class = "contactinfo" }) <label class="control-label" style=" padding-left: 5px; position: absolute; font-size: 15px;">No</label>
+            </div>
+        </div>
+        <br />
+        <div class="row" style="height: 95px;">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">Address</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextAreaFor(model => model.CurrentAddress.Address, new { @id = "txtCurrentAddress", style = "height: 50px;", @cols = "60", @class = "allCurrentAddress basicMandatoryField form-control", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.Address)
+                    }
+                    else
+                    {
+                        @Html.TextAreaFor(model => model.CurrentAddress.Address, new { @id = "txtCurrentAddress", style = "height: 50px;", @cols = "60", @class = "allCurrentAddress basicMandatoryField form-control" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.Address)
+                    }
+
+
+                </div>
+                @if (ViewBag.Location == "USA")
+                {
+                    <div class="col-md-3">
+                        <label class="control-label ">County</label>
+                        @Html.TextBoxFor(model => model.CurrentAddress.County, new { @class = "form-control allPersonalDetails nonBasicMandatoryField" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.County)
+                    </div>
+                }
+            </div>
+            <div class="col-md-3">
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">City/Town</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.CurrentAddress.City, new { @id = "txtCurrentCity", @class = "allCurrentAddress basicMandatoryField form-control", @Value = Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.City) ? Model.CurrentAddress.City : "", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.City)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.CurrentAddress.City, new { @id = "txtCurrentCity", @class = "allCurrentAddress basicMandatoryField form-control", @Value = Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.City) ? Model.CurrentAddress.City : "" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.City)
+                    }
+
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">State</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.DropDownListFor(model => model.CurrentAddress.State, new SelectList(ViewBag.stateList, "Name", "Name", (Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.State) ? Model.CurrentAddress.State : "Karnataka")), "Select", new { @class = "allCurrentAddress basicMandatoryField form-control", @id = "txtCurrentState", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.State)
+                    }
+                    else
+                    {
+
+                        @Html.TextBoxFor(model => model.CurrentAddress.State, new { @class = "allCurrentAddress basicMandatoryField form-control", @id = "txtCurrentState" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.State)
+                    }
+
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Country</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.CurrentAddress.Country, new { @id = "txtCurrentCountry", @class = "allCurrentAddress basicMandatoryField form-control", @Value = Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.Country) ? Model.CurrentAddress.Country : ViewBag.Location, @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.Country)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.CurrentAddress.Country, new { @id = "txtCurrentCountry", @class = "allCurrentAddress basicMandatoryField form-control", @Value = Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.Country) ? Model.CurrentAddress.Country : ViewBag.Location })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.Country)
+                    }
+
+                </div>
+                <div class="col-md-3">
+                    @if (ViewBag.Location == "USA")
+                    {
+                        <label class="control-label required">Zip Code</label>
+                    }
+                    else
+                    {
+                        <label class="control-label required">Postal Code</label>
+                    }
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.CurrentAddress.PinCode, new { @id = "txtCurrentPincode", @class = "allCurrentAddress basicMandatoryField form-control", @maxlength = "6", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.PinCode)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.CurrentAddress.PinCode, new { @id = "txtCurrentPincode", @class = "allCurrentAddress basicMandatoryField form-control", @maxlength = "6" })
+                        @Html.ValidationMessageFor(model => model.CurrentAddress.PinCode)
+                    }
+                </div>
+            </div>
+
+        </div>
+        <div class="row" id="Shipmen">
+            <br />
+            <br />
+            <p class="col-md-12 content-heading">Laptop Shipment Address</p>
+            <br />
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">Address</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextAreaFor(model => model.ShipmentAddress.Address, new { @id = "txtCurrentAddress", style = "height: 50px;", @cols = "60", @class = "allCurrentAddress basicMandatoryField form-control", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.Address)
+                    }
+                    else
+                    {
+                        @Html.TextAreaFor(model => model.ShipmentAddress.Address, new { @id = "txtCurrentAddress", style = "height: 50px;", @cols = "60", @class = "allCurrentAddress basicMandatoryField form-control" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.Address)
+                    }
+
+
+                </div>
+                @if (ViewBag.Location == "USA")
+                {
+                    <div class="col-md-3">
+                        <label class="control-label ">County</label>
+                        @Html.TextBoxFor(model => model.ShipmentAddress.County, new { @class = "form-control allPersonalDetails nonBasicMandatoryField" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.County)
+                    </div>
+                }
+            </div>
+            <div class="col-md-3">
+            </div>
+        </div>
+        <div class="row" id="Shipme">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label required">City/Town</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.ShipmentAddress.City, new { @id = "txtCurrentCity", @class = "allCurrentAddress basicMandatoryField form-control", @Value = Model.ShipmentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.City) ? Model.ShipmentAddress.City : "", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.City)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ShipmentAddress.City, new { @id = "txtCurrentCity", @class = "allCurrentAddress basicMandatoryField form-control", @Value = Model.ShipmentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.City) ? Model.ShipmentAddress.City : "" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.City)
+                    }
+
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">State</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.DropDownListFor(model => model.ShipmentAddress.State, new SelectList(ViewBag.stateList, "Name", "Name", (Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.State) ? Model.CurrentAddress.State : "Karnataka")), "Select", new { @class = "allCurrentAddress basicMandatoryField form-control", @id = "txtCurrentState", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.State)
+                    }
+                    else
+                    {
+
+                        @Html.TextBoxFor(model => model.ShipmentAddress.State, new { @class = "allCurrentAddress basicMandatoryField form-control", @id = "txtCurrentState" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.State)
+                    }
+
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Country</label>
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.ShipmentAddress.Country, new { @id = "txtCurrentCountry", @class = "allCurrentAddress basicMandatoryField form-control", @Value = Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.Country) ? Model.CurrentAddress.Country : ViewBag.Location, @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.Country)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ShipmentAddress.Country, new { @id = "txtCurrentCountry", @class = "allCurrentAddress basicMandatoryField form-control", @Value = Model.CurrentAddress != null && !string.IsNullOrWhiteSpace(Model.CurrentAddress.Country) ? Model.CurrentAddress.Country : ViewBag.Location })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.Country)
+                    }
+
+                </div>
+                <div class="col-md-3">
+                    @if (ViewBag.Location == "USA")
+                    {
+                        <label class="control-label required">Zip Code</label>
+                    }
+                    else
+                    {
+                        <label class="control-label required">Postal Code</label>
+                    }
+                    @if (Model.IsDisabled == true)
+                    {
+                        @Html.TextBoxFor(model => model.ShipmentAddress.PinCode, new { @id = "txtCurrentPincode", @class = "allCurrentAddress basicMandatoryField form-control", @maxlength = "6", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.PinCode)
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.ShipmentAddress.PinCode, new { @id = "txtCurrentPincode", @class = "allCurrentAddress basicMandatoryField form-control", @maxlength = "6" })
+                        @Html.ValidationMessageFor(model => model.ShipmentAddress.PinCode)
+                    }
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    if (ViewBag.Location == "USA")
+    {
+        <div class="content-box" id="permanentAddress">
+            <div class="row">
+                <p class="col-md-12 content-heading">Office Address</p>
+                @Html.HiddenFor(model => model.PermanentAddress.CandidateAddressId)
+            </div>
+            <div class="row" style="height: 95px;">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label ">Address</label>
+                        @Html.TextAreaFor(model => model.PermanentAddress.Address, new { @id = "txtPermanentAddress", style = "height: 50px;", @cols = "60", @class = "allPermanentAddress form-control", @data_val = false })
+
+
+                        @Html.ValidationMessageFor(model => model.PermanentAddress.Address)
+                    </div>
+                    @if (ViewBag.Location == "USA")
+                    {
+                        <div class="col-md-3">
+                            <label class="control-label ">County</label>
+                            @Html.TextBoxFor(model => model.PermanentAddress.County, new { @class = "form-control allPersonalDetails nonBasicMandatoryField" })
+                            @Html.ValidationMessageFor(model => model.PermanentAddress.County)
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label class="control-label ">City/Town</label>
+                        @Html.TextBoxFor(model => model.PermanentAddress.City, new { @class = "allPermanentAddress form-control", @id = "txtPermanentSate", @data_val = false })
+                        @{Html.EnableClientValidation(false);}
+                        @Html.ValidationMessageFor(model => model.PermanentAddress.City)
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label ">State</label>
+                        @Html.TextBoxFor(model => model.PermanentAddress.State, new { @class = "allPermanentAddress form-control", @id = "txtPermanentSate", @data_val = false })
+                        @{Html.EnableClientValidation(false);}
+                        @Html.ValidationMessageFor(model => model.PermanentAddress.State)
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label ">Country</label>
+                        @Html.TextBoxFor(model => model.PermanentAddress.Country, new { @id = "txtPermanentCountry", @class = "allPermanentAddress form-control", @data_val = false, @Value = Model.PermanentAddress != null && !string.IsNullOrWhiteSpace(Model.PermanentAddress.Country) ? Model.PermanentAddress.Country : ViewBag.Location })
+                        @{Html.EnableClientValidation(false);}
+                        @Html.ValidationMessageFor(model => model.PermanentAddress.Country)
+                    </div>
+                    <div class="col-md-3">
+                        @if (ViewBag.Location == "USA")
+                        {
+                            <label class="control-label required">Zip Code</label>
+                        }
+                        else
+                        {
+                            <label class="control-label required">Postal Code</label>
+                        }
+                        @Html.TextBoxFor(model => model.PermanentAddress.PinCode, new { @id = "txtPermanentPincode", @class = "allPermanentAddress form-control", @data_val = false, @maxlength = "6" })
+                        @{Html.EnableClientValidation(false);}
+                        @Html.ValidationMessageFor(model => model.PermanentAddress.PinCode)
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="content-box">
+        <div class="row">
+            <div class="col-md-6">
+
+                <input type="button" value="Save" name="btnClick" class="btn btn-submit btnContactSubmit" issave="true" />
+            </div>
+            <div class="col-md-6" style="text-align: right">
+                <input type="button" value="Previous" name="btnClick" class="btn btn-nav btnContactSubmit" id="btnNavPrevious" />
+                <input type="button" value="Next" name="btnClick" class="btn btn-nav btnContactSubmit" id="btnNavNext" />
+            </div>
+        </div>
+    </div>
+}
+
+<!-- other address delete confirm popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="otheraddress-delete-confirm" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="actionHeader">Confirm</h4>
+            </div>
+            <div class="modal-body" style="font-size:14px">
+                Are you sure want to delete other address?
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" class="btn btn-primary" id="btnDeleteotheraddress" otheraddressid="" data-dismiss="modal">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- other address delete success popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="otheraddress-response-message-modal" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Message</h4>
+            </div>
+            <div class="modal-body">
+                <p> Deleted successfully. </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pertial save popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="partialSaveModal" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Message</h4>
+            </div>
+            <div class="modal-body">
+                <p> Record saved successfully. </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    var contactInformation
+    var currentAddress
+    var permanentAddress
+    var otherAddress
+    var isBGV
+    document.addEventListener('DOMContentLoaded', function() {
+        // ...
+        debugger;
+        contactInformation =   @Html.Raw(Json.Encode(Model.ContactInformation));
+        currentAddress   =   @Html.Raw(Json.Encode(Model.CurrentAddresss));
+        permanentAddress =   @Html.Raw(Json.Encode(Model.PermanentAddresss));
+        otherAddress =   @Html.Raw(Json.Encode(Model.OtherAddresss));
+        isBGV           =   @Html.Raw(Json.Encode(Model.IsBGV));
+    });
+
+    function SectionWiseDisable(){
+        if(contactInformation){
+            makeItSeemDisabled('allContactInformation')
+        }
+
+        if(currentAddress){
+            makeItSeemDisabled('allCurrentAddress')
+        }
+
+        if(permanentAddress){
+            makeItSeemDisabled('allPermanentAddress')
+        }
+
+        if(otherAddress){
+            makeItSeemDisabled('allOtherAddress')
+        }
+    }
+
+    function makeItSeemDisabled(className){
+        debugger
+        $('.'+className).css("background-color", "#eeeeee")
+        $('.'+className).attr('readonly',true)
+        $('.'+className).css('pointer-events','none');
+        $('.'+className).attr('tabindex','-1')
+
+    };
+
+
+</script>
+
+@section scripts{
+    <script src="~/Scripts/CustomJs/PIF-ContactInfo.js"></script>
+    <script src="~/Scripts/jquery.loading.min.js"></script>
+    <link href="~/Content/loading.min.css" rel="stylesheet" />
+    <script type="text/javascript">
+    </script>
+}

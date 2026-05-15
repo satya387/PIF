@@ -1,0 +1,377 @@
+﻿@model ARC.PIForm.Model.Entities.EducationEntity
+@{
+    ViewBag.Title = "_CreateEductionDetails";
+    Layout = null;
+}
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+@*<script src="~/Scripts/jquery.loading.min.js"></script>
+    <link href="~/Content/loading.min.css" rel="stylesheet" />*@
+    <script type="text/javascript">
+        var isRequiredFlag = true;
+        $(document).ready(function () {
+            debugger
+            $(".datepicker").attr('readonly', 'readonly');
+            $("input:file").change(function () {
+                debugger
+                isRequiredFlag = true;
+                $(this).next().text('');
+                $("#frmValidationMsg").text("");
+                if ($(this).hasClass("extensioncheck")) {
+                    //$(this).next().text("");
+                    var files = $(this)[0].files;
+                    if (files.length > 0) {
+                        for (var i = 0; i < files.length; i++) {
+                            //var ext = $(this).val().split('.').pop().toLowerCase();
+                            var fileName = files[i].name;
+                            if (fileName.indexOf('&') >= 0 || fileName.indexOf('#') >= 0 || fileName.indexOf('%') >= 0 || fileName.indexOf('*') >= 0 || fileName.indexOf(':') >= 0 || fileName.indexOf('<') >= 0 || fileName.indexOf('>') >= 0 || fileName.indexOf('?') >= 0 || fileName.indexOf('/') >= 0 || fileName.indexOf('|') >= 0) {
+                                isRequiredFlag = false;
+                                $(this).next().text("File name should not contain special character.");
+                            }
+                            var ext = files[i].name.split('.').pop().toLowerCase();
+                            if ($.inArray(ext, ['pdf', 'doc', 'docx', 'png', 'jpg', 'jpeg']) == -1) {
+                                isRequiredFlag = false;
+                                if (isRequiredFlag == false) {
+
+                                    $(this).next().text("Please upload valid file types");
+                                }
+                            }
+                        }
+                    }
+
+                }
+                if ($(this).hasClass("PhotoPixelCheck")) {
+                    debugger
+                    var currentObj = $(this);
+                    var minHeight = 540;
+                    var minWidth = 360;
+                    var files = $(this)[0].files;
+                    if (files.length > 0) {
+                        for (var i = 0; i < files.length; i++) {
+                            //var height = files[i].naturalWidth;
+                            var ext = files[i].name.split('.').pop().toLowerCase();
+                            if ($.inArray(ext, ['pdf', 'doc', 'docx']) == -1) {
+
+                                var reader = new FileReader();
+                                reader.readAsDataURL(files[i]);
+                                reader.onload = function (e) {
+                                    debugger;
+                                    var image = new Image();
+                                    image.src = e.target.result;
+                                    image.onload = function () {
+                                        debugger;
+                                        var height = this.naturalHeight;
+                                        var width = this.naturalWidth;
+                                        if (height < minHeight || width < minWidth) {
+                                            isRequiredFlag = false;
+                                            currentObj.next().text("Please upload picture with greater than 360 X 540 pixels");
+                                        }
+                                        if (files[0].size < 20000) {
+                                            isRequiredFlag = false;
+                                            currentObj.next().text("Please upload picture with greater than 20KB");
+                                        }
+                                    }
+
+                                }
+                            }
+                        }
+                    }
+
+                }
+            });
+            showOtherEducationUpload();
+        })
+        $(document).on("change", "#dropdownEducationList", function () {
+            $('#Certificate').val("");
+            showOtherEducationUpload();
+            var otherEducatuion = ($('#dropdownEducationList :selected').text());
+            $("#lblCourseForFileCertificate").text(otherEducatuion + " Convocation Or Provisional Certificate");
+        });
+
+        //Consolidated or Individual year's marks sheet
+        //Convocation Or Provisional 
+
+        function showOtherEducationUpload() {
+            var education = ($('#dropdownEducationList :selected').text())
+            if (education == "10th" || education == "12th")
+                $('#Certificate').hide();
+            else
+                $('#Certificate').show();
+        } 
+    </script>
+
+<div class="modal-dialog" role="document" style="width: 600px;">
+    <div class="modal-content" id="education-details-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="eduction-poup-title">@ViewBag.ModalTitle</h4>
+        </div>
+        @using (Html.BeginForm("CreateEducation", "EducationDetails", FormMethod.Post, new { @class = "form-horizontal", @id = "educationalDetails", enctype = "multipart/form-data" }))
+        {
+            var educations = (List<ARC.PIForm.Model.Entities.EducationMaster>)ViewBag.educationList;
+            @Html.HiddenFor(model => model.CandidateEducationDetailsId)<div class="modal-body">
+    <div class="row">
+        <div class="col-md-6">
+            @if (ViewBag.Location == "India")
+            {
+                <label class="control-label required">Course / Degree / Diploma obtained</label>
+            }
+            else if (ViewBag.Location == "USA")
+            {
+                <label class="control-label required">Highest Degree obtained</label>
+            }
+            else
+            {
+                <label class="control-label required">Degree obtained</label>
+            }
+
+
+
+            @if (ViewBag.Location == "India")
+            {
+                if (!string.IsNullOrEmpty(Model.Course) && !educations.Any(s => s.Education == Model.Course))
+                {
+                    Model.Course = "Others";
+                }
+                @Html.DropDownListFor(m => m.Course, new SelectList(ViewBag.educationList, "Education", "Education"), "Select", new { @class = "form-control", id = "dropdownEducationList", data_val = "true", data_val_required = "Course / Degree / Diploma is mandatory" })
+                @Html.ValidationMessageFor(m => m.Course)
+                @Html.TextBoxFor(m => m.OtherCourse, new { @class = "form-control", id = "txtOtherCourse", data_val = "true", data_val_required = "Course / Degree / Diploma is mandatory" })
+                @Html.ValidationMessageFor(m => m.OtherCourse)
+            }
+            else if (ViewBag.Location == "USA" || ViewBag.Location == "Canada" || ViewBag.Location == "Argentina" || ViewBag.Location == "Armenia" || ViewBag.Location == "Romania" || ViewBag.Location == "Mexico")
+            {
+
+                var selectList = new SelectList(ViewBag.highestDegree, "Course", "Course");
+
+                @Html.DropDownListFor(model => model.Course, selectList, "Select", new { @class = "form-control ", data_val = "true", data_val_required = "Highest Degree is mandatory" })
+                @Html.ValidationMessageFor(m => m.Course)
+            }
+
+
+
+        </div>
+        @*<div class="col-md-6">
+                <label class="control-label required">Specialization</label>
+                @Html.TextBoxFor(m => m.Specialization, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Specialization)
+            </div>*@
+    </div>
+    <div class="row">
+        @*<div class="col-md-6">
+                <label class="control-label required">Registration Number</label>
+                @Html.TextBoxFor(m => m.RegistrationNumber, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.RegistrationNumber)
+            </div>*@
+        <div class="col-md-12">
+            <label class="control-label required">Course Duration	</label>            @* Previously filed name was Attended period as per request we cange label name to  Course Duration *@
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.CourseStartDate, new { @class = "form-control CourseStartDate datepicker", @placeholder = "From Date" })
+                    @Html.ValidationMessageFor(m => m.CourseStartDate)
+                </div>
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.CourseEndDate, new { @class = "form-control CourseEndsDate datepicker", @placeholder = "To Date" })
+                    @Html.ValidationMessageFor(m => m.CourseEndDate)
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <label class="control-label required">Name of University/Board</label>
+            @Html.TextBoxFor(m => m.UniversityName, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.UniversityName)
+        </div>
+        <div class="col-md-6">
+            @if (ViewBag.Location == "India")
+            {
+                <label class="control-label required">Name of Institution/College</label>
+                @Html.TextBoxFor(m => m.CollegeName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.CollegeName)
+            }
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <label class="control-label required">City of University/Board</label>
+            @Html.TextBoxFor(m => m.UniversityAddress, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.UniversityAddress)
+        </div>
+        <div class="col-md-6">
+            @if (ViewBag.Location == "India")
+            {
+                <label class="control-label required">City of Institution/College</label>
+                @Html.TextBoxFor(m => m.CollegeAddress, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.CollegeAddress)
+            }
+        </div>
+
+    </div>
+    <div>
+        <div class="row">
+            <div class="col-md-6">
+                @if (ViewBag.Location == "India")
+                {
+                    <label class="control-label required" id="lblCourseForFile">@Model.Course Consolidated year's marks sheet</label>
+                }
+                else if (ViewBag.Location == "USA" || ViewBag.Location == "Canada" || ViewBag.Location == "Argentina" || ViewBag.Location == "Armenia" || ViewBag.Location == "Romania" || ViewBag.Location == "Mexico")
+                {
+                    <label class="control-label required" id="lblCourseForFile">@Model.Course  Documents/ Degree certificate</label>
+
+                }
+            </div>
+            <div class="col-md-6">
+
+                @*@if (Model.TenthFileList.Count == 0)
+                    {
+                        @Html.TextBoxFor(model => model.Tenth, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck", @style = "padding-top: 5px;" })
+                        @Html.ValidationMessageFor(model => model.Tenth, "", new { @class = "text-danger" })
+                    }
+                    else
+                    {
+                        @Html.TextBoxFor(model => model.Tenth, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck", @style = "padding-top: 5px;", disabled = "disabled" })
+                    }*@
+                @Html.TextBoxFor(model => model.Tenth, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck", @style = "padding-top: 5px;", @id = "tenthMarkscard" })
+                @Html.ValidationMessageFor(model => model.Tenth, "", new { @class = "text-danger" })
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                @if (Model.CandidateEducationDetailsId > 0)
+                {
+                    if (Model.TenthFileList != null)
+                    {
+                        foreach (var file in Model.TenthFileList)
+                        {
+                            int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                            string fileName;
+                            if (count > 60)
+                            {
+                                fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                            }
+                            else
+                            {
+                                fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                            }
+                            <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                            <a href="/EducationDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                        }
+                        <input type="hidden" id="hdntenthMarkscard" value="@Model.TenthFileList.Count" />
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    @*  *@
+    @if (ViewBag.Location == "USA" || ViewBag.Location == "Canada" || ViewBag.Location == "Argentina" || ViewBag.Location == "Armenia" || ViewBag.Location == "Romania" || ViewBag.Location == "Mexico")
+    {
+        <div style="display:none">
+            <div id="Certificate" style="display:none">
+                <div class="row" style="display:none">
+                    <div class="col-md-6" style="display:none">
+                        <label class="control-label required" id="lblCourseForFileCertificate">@Model.Course Certificate</label>
+                    </div>
+                    <div class="col-md-6" style="display:none">
+                        @if (Model.CertificateEducationFileList.Count == 0)
+                        {
+                            @Html.TextBoxFor(model => model.CertificateEducationFiles, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck", @style = "padding-top: 5px;", @id = "certificateFinal" })
+                            @Html.ValidationMessageFor(model => model.CertificateEducationFiles, "", new { @class = "text-danger" })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => model.CertificateEducationFiles, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck", @style = "padding-top: 5px;", @id = "certificateFinal", @data_val = false })
+                        }
+
+                    </div>
+                </div>
+                <div class="row" style="display:none">
+                    <div class="col-md-12">
+                        @if (Model.CandidateEducationDetailsId > 0)
+                        {
+                            if (Model.CertificateEducationFileList != null)
+                            {
+                                foreach (var file in Model.CertificateEducationFileList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/EducationDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                }
+                                <input type="hidden" id="hdncertificateFinal" value="@Model.CertificateEducationFileList.Count" />
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (ViewBag.Location == "India")
+    {
+        <div id="Certificate">
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="control-label required" id="lblCourseForFileCertificate">@Model.Course Certificate</label>
+                </div>
+                <div class="col-md-6">
+                    @*@if (Model.CertificateEducationFileList.Count == 0)
+                        {
+                            @Html.TextBoxFor(model => model.CertificateEducationFiles, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck", @style = "padding-top: 5px;" })
+                            @Html.ValidationMessageFor(model => model.CertificateEducationFiles, "", new { @class = "text-danger" })
+
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => model.CertificateEducationFiles, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck", @style = "padding-top: 5px;", disabled = "disabled" })
+                        }*@
+                    @Html.TextBoxFor(model => model.CertificateEducationFiles, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck", @style = "padding-top: 5px;", @id = "certificateFinal" })
+                    @Html.ValidationMessageFor(model => model.CertificateEducationFiles, "", new { @class = "text-danger" })
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    @if (Model.CandidateEducationDetailsId > 0)
+                    {
+                        if (Model.CertificateEducationFileList != null)
+                        {
+                            foreach (var file in Model.CertificateEducationFileList)
+                            {
+                                int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                string fileName;
+                                if (count > 60)
+                                {
+                                    fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                }
+                                else
+                                {
+                                    fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                }
+                                <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                <a href="/EducationDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                            }
+                            <input type="hidden" id="hdncertificateFinal" value="@Model.CertificateEducationFileList.Count" />
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+        
+            <div class="modal-footer">
+                <button type="button" class="btn btn-submit" id="btnSaveEducationalDetails">Save</button>
+                <button type="button" class="btn btn-nav" data-dismiss="modal">Cancel</button>
+            </div>
+            }
+
+        </div>
+
+    </div>

@@ -1,0 +1,132 @@
+﻿function getPreviousEmploymentDetails(previousEmploymentId) {
+    AjaxCall.init("/PreviousEmployment/CreatePreviousEmployMent", { 'previousEmploymentId': previousEmploymentId });
+    var data = AjaxCall.getData();
+    $("#previousemployment-modal").html(data);
+    $("#previousemployment-modal").modal();
+    loadDefaultScripts();
+    showEmployementDatePickers();
+    $(".datepicker").css("background-color", "#ffff")
+}
+
+
+function showDeletePreviousEmploymentConfirmPopup(employmentid) {
+    $("#previousemployment-delete-confirm").modal();
+    $("#btnDeleteEmployement").attr("employmentid", employmentid);
+}
+
+$(document).on("click", "#btnDeleteEmployement", function () {
+    deletePreviousEmploymentDetails($(this).attr("employmentid"))
+});
+
+$(document).on("click", "#btnSubmitPreviousEmploymentDetails", function () {
+    debugger
+    var startDate = $(".employementstartdate").val();
+    var endDate = $(".employementenddate").val();
+    var previousEmployementId = $("#hdnPreviousEmployeementId").val();
+    var pixelNotValidCount = 0;
+    $("#frm-employeementDetails input").each(function () {
+        debugger
+        if ($(this).hasClass("extensioncheck")) {
+            //$(this).next().text("");
+            var files = $(this)[0].files;
+            if (files.length > 0) {
+                for (var i = 0; i < files.length; i++) {
+                    //var ext = $(this).val().split('.').pop().toLowerCase();
+                    var fileName = files[i].name;
+                    if (fileName.indexOf('&') >= 0 || fileName.indexOf('#') >= 0 || fileName.indexOf('%') >= 0 || fileName.indexOf('*') >= 0 || fileName.indexOf(':') >= 0 || fileName.indexOf('<') >= 0 || fileName.indexOf('>') >= 0 || fileName.indexOf('?') >= 0 || fileName.indexOf('/') >= 0 || fileName.indexOf('|') >= 0) {
+                        isRequiredFlag = false;
+                        $(this).next().text("File name should not contain special character");
+                    }
+                    var ext = files[i].name.split('.').pop().toLowerCase();
+                    if ($.inArray(ext, ['pdf', 'doc', 'docx', 'png', 'jpg', 'jpeg']) == -1) {
+                        isRequiredFlag = false;
+                        if (isRequiredFlag == false) {
+                            $(this).next().text("Please upload pdf or doc or docx or png or jpg or jpeg files only");
+                        }
+                    }
+                }
+            }
+
+        }
+        if ($(this).hasClass("PhotoPixelCheck")) {
+            debugger
+            var pixelValid = $(this).attr('isValid');
+            if (pixelValid == "false") {
+                pixelNotValidCount = pixelNotValidCount + 1;
+            }
+        }
+    });
+    if ($("#frm-employeementDetails").valid()) {
+        var isOvelapping = validateCanidateEmploymentDates(previousEmployementId, startDate, endDate);
+        if (isOvelapping == false && isRequiredFlag && pixelNotValidCount == 0) {
+            $.showLoading({ "name": "circle-fade" });
+            $("#_loading").after("<div id='_loadingText'>Please wait ...</div>");
+            $("#frm-employeementDetails").submit();
+        } else if (isOvelapping == true) {
+            $("#emplomentOverlapValidation").text("Employment dates are ovelapping with existing employment details");
+        }
+    }
+});
+
+function validateCanidateEmploymentDates(previousEmployementId, startDate, endDate) {
+
+    if (startDate != "") {
+
+        if (previousEmployementId == "")
+            previousEmployementId = 0;
+
+        AjaxCall.init("/PreviousEmployment/ValidateCanidateEmploymentDates", { 'previousEmployementId': previousEmployementId, 'startDate': startDate, 'endDate': endDate });
+        var count = AjaxCall.getData();
+        if (count > 0)
+            return true; // if overlapping with exsisting employment details
+    }
+    return false;
+}
+
+
+function deletePreviousEmploymentDetails(previousEmploymentId) {
+    AjaxCall.init("/PreviousEmployment/DeletePreviousEmployMent", { 'previousEmploymentId': previousEmploymentId });
+    var data = AjaxCall.getData();
+    window.location.href = "/PreviousEmployment/Create";
+}
+
+function showEmployementDatePickers() {
+    var dateFormat = "mm/dd/yy",
+      from = $(".employementstartdate")
+        .datepicker({
+            defaultDate: "+1w",
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "-80:+20",
+            maxDate: 0,
+            onClose: function () {
+            }
+        })
+        .on("change", function () {
+            to.datepicker("option", "minDate", $(this).val());
+            $("#emplomentOverlapValidation").text("");
+        }),
+      to = $(".employementenddate").datepicker({
+          defaultDate: "+1w",
+          changeMonth: true,
+          changeYear: true,
+          yearRange: "-80:+20",
+          maxDate: 0,
+          onClose: function () {
+          }
+      })
+      .on("change", function () {
+          from.datepicker("option", "maxDate", $(this).val());
+          $("#emplomentOverlapValidation").text("");
+      });
+}
+$(document).ready(function () {
+    $(".datepicker").attr('readonly', 'readonly');
+    if ($("#ReasonForLeaving").text() == "NA") {
+        $("#ReasonForLeaving").css('font-style', 'italic');
+    } else {
+        $("#ReasonForLeaving").css('font-style', '');
+    }
+})
+
+

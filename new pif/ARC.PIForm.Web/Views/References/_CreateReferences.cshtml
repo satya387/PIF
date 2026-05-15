@@ -1,0 +1,134 @@
+﻿@model ARC.PIForm.Model.Entities.ReferenceDetails
+@{
+    ViewBag.Title = "_CreatePreviousEmployement";
+    Layout = null;
+}
+
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/Scripts/CustomJs/PIF-References.js"></script>
+
+<style>
+    #errMsgReference {
+        color: red;
+        display: none;
+        text-align: center;
+        font-size: 13px;
+    }
+</style>
+
+<div class="modal-dialog" role="document" style="width: 65%;">
+    <div class="modal-content" id="education-details-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="eduction-poup-title">@ViewBag.ModalTitle</h4>
+        </div>
+        @using (Html.BeginForm("CreateReferences", "References", FormMethod.Post, new { @class = "form-horizontal" }))
+        {
+            @Html.HiddenFor(model => model.Reference1.ReferenceTypeId)
+            @Html.HiddenFor(model => model.Reference1.Guid)
+            @*@Html.HiddenFor(model => model.Reference2.ReferenceTypeId)
+            @Html.HiddenFor(model => model.Reference2.Guid)
+            @Html.HiddenFor(model => model.Reference3.ReferenceTypeId)
+            @Html.HiddenFor(model => model.Reference3.Guid)*@
+        <div class="modal-body">
+            <div class="row" id="errMsgReference">
+                <div class="col-md-12">Please fill the Previous Employement Details first</div>
+            </div>
+            <div class="row">
+                @if (ViewBag.previousOrganization == null)
+                {
+                    ViewBag.previousOrganization = new SelectList(new List<SelectListItem>
+                                       {
+                                           new SelectListItem {Text = "Select", Value = ""}
+                                       }, "Text", "Value");
+                    <div class="col-md-3">
+                        <label class="control-label required">Organization</label>
+                        @Html.DropDownListFor(m => m.Reference1.Organization, new SelectList(ViewBag.previousOrganization, "Text", "Value"), new { @class = "form-control", @id = "referenceOrg" })
+                        @Html.ValidationMessageFor(m => m.Reference1.Organization)
+                    </div>
+                }
+                else
+                {
+                    <div class="col-md-3">
+                        <label class="control-label required">Organization</label>
+                        @Html.DropDownListFor(m => m.Reference1.Organization, new SelectList(ViewBag.previousOrganization, "Text", "Value"), "Select", new { @class = "form-control", @id = "referenceOrg" })
+                        @Html.ValidationMessageFor(m => m.Reference1.Organization)
+                    </div>
+                }
+                <div class="col-md-3" style="display: none">
+                    <label class="control-label required">Organization</label>
+                    @Html.TextBoxFor(m => m.Reference2.Organization, new { @class = "form-control", @id = "reference2" })
+                    @Html.ValidationMessageFor(m => m.Reference1.Organization)
+                </div>
+                <div class="col-md-3" style="display: none">
+                    <label class="control-label required">Organization</label>
+                    @Html.TextBoxFor(m => m.Reference3.Organization, new { @class = "form-control", @id = "reference3" })
+                    @Html.ValidationMessageFor(m => m.Reference1.Organization)
+                </div>
+            </div>
+            <div class="row">
+                <p class="col-md-12 content-sub-heading">Reference <span style="font-style:italic;">(preferably your last Reporting Manager or someone from your team)</span></p>
+                <div class="col-md-3">
+                    <label class="control-label required">Name</label>
+                    @Html.TextBoxFor(m => m.Reference1.Name, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Reference1.Name)
+                </div>
+                @*<div class="col-md-6">
+            <label class="control-label required">Duration of Association</label>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.Reference1.FromDate, new { @class = "form-control durationOfAssociationManagerFromDate datepicker", @placeholder = "From Date" })
+                    @Html.ValidationMessageFor(m => m.Reference1.FromDate)
+                </div>
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.Reference1.ToDate, new { @class = "form-control durationOfAssociationManagerToDate datepicker", @placeholder = "To Date", @id = "durationOfAssociationToDate" })
+                    @Html.ValidationMessageFor(m => m.Reference1.ToDate)
+                </div>
+            </div>
+        </div>*@
+                <div class="col-md-3">
+                    <label class="control-label required">Designation</label>
+                    @Html.TextBoxFor(m => m.Reference1.Designation, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Reference1.Designation)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Mobile</label>
+                    @Html.TextBoxFor(m => m.Reference1.Mobile, new { @class = "form-control", @maxlength = "12" })
+                    @Html.ValidationMessageFor(m => m.Reference1.Mobile)
+                </div>
+                <div class="col-md-3">
+                    <label class="control-label required">Official Email </label>
+                    @Html.TextBoxFor(m => m.Reference1.Email, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Reference1.Email)
+                </div>
+            </div>
+            @*<div class="row">
+                <div class="col-md-3">
+                    <label class="control-label required">Official Email </label>
+                    @Html.TextBoxFor(m => m.Reference1.Email, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Reference1.Email)
+                </div>*@
+                @*<div class="col-md-3">
+                    <label class="control-label required">Alternate Number</label>
+                    @Html.TextBoxFor(m => m.Reference1.AlternateNumber, new { @class = "form-control", @title = "Number to be prefixed with +91 or STD code" })
+                    @Html.ValidationMessageFor(m => m.Reference1.AlternateNumber, "", new { @id = "errReference1_AlternateNumber" })
+                </div>*@
+            @*</div>*@
+
+
+            
+        </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-submit" id="validateOrgName">Save</button>
+                <button type="button" class="btn btn-nav" data-dismiss="modal">Cancel</button>
+            </div>
+        }
+
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".datepicker").attr('readonly', 'readonly');
+    })
+</script>

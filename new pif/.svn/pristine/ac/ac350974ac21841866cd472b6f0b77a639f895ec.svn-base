@@ -1,0 +1,236 @@
+﻿@{
+    ViewBag.Title = "Personal Information Form";
+    Layout = null;
+}
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/jqueryui")
+@Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/bootstrap")
+<style>
+    .FaqStyle {
+        position: absolute !important;
+        top: 18%;
+        left: 3%;
+        height: 427px;
+        width: 805px !important;
+        background-color: rgba(60, 60, 60, 0.5);
+        border-radius: 10px;
+        font-size: 18px;
+        padding: 15px;
+        overflow-y: scroll;
+    }
+    /* width */
+    ::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #f48122;
+    }
+    .landing-content {
+        top: 31% !important;
+        left: 67% !important;
+    }
+    .infoIcon {
+        float: right !important;
+        top: 29%;
+        font-size: 30px;
+        width: 55px !important;
+        text-align: left;
+        padding: 0 !important;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    <script>
+        window.onload = window.history.forward(0);  //calling function on window onload
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo-transparent"></div>
+        <div class="header-content">
+            <div class="col-md-1 infoIcon" data-toggle="modal" data-target="#infoModal" title="Instructions" style="cursor: pointer;">
+                <i class="fa fa-info-circle" aria-hidden="true" style="color: #015a82;"></i>
+            </div>
+            <div class="title-img col-md-6">
+                <h1>Personal Information Form <img src="~/Images/person.png" /></h1>
+            </div>
+        </div>
+    </div>
+    <div class="landing-container">
+        <img src="~/Images/HomePage.jpg" style="width: 100%; height:600px" />
+        <div class="landing-content">
+            <div>
+                <p style="font-size:28px; font-weight:bold"> Welcome to emids family..! </p>
+                <p>Please click on the continue button to fill your personal information details.</p>
+
+                <input type="button" value="Continue" onclick="window.location.href='@ViewBag.NavigateLink'" class="btn-continue" />
+                <p>For any clarifications or assistance needed kindly contact <a href="mailto:staffingops@emids.com" style="color: #f38022; font-weight: bold; ">staffingops@emids.com</a> </p>
+            </div>
+        </div>
+        <div class="col-md-6 FaqStyle">
+            <p style=" text-align: left; font-weight: bold; font-size: 14px;">
+                <i class="fa fa-info-circle" aria-hidden="true"></i>
+                <span style="font-size: 18px;">Instructions:</span><br/>
+                Please read the following instructions before proceeding with filling the form. The form will take approx. 25 mins to fill. <i>(Assuming you have all the documents and necessary information handy!)</i>
+            </p>
+            <div style="text-align: left; font-size: 14px; font-style: italic;">
+                <ol type="1" style="padding:12px;">
+                    <li>All the fields marked with an “Asterix - *” are mandatory and cannot be left blank</li>
+                    <li>The list of documents that are required for you to upload are listed below</li>
+                    <li>All documents must be in original format to scan and upload</li>
+                    <li>The scanned documents should be in a clear and readable format to use for your Background Verification (BGV)</li>
+                    <li>Documents must be saved in .pdf or .doc or .docx or .png or .jpg or .jpeg format
+                    <ol type="a">
+                        <li>
+                            <b>Education</b>
+                            <ul type="disc">
+                                <li>10th Mark sheet</li>
+                                <li>12th Mark sheet</li>
+                                <li>Graduation OR Diploma – Consolidated Mark sheet or semester wise mark sheet + Convocation certification or Provisional certificate (in case the convocation certificate is not available)</li>
+                                <li>Masters (if applicable) - Consolidated Mark sheet or semester wise mark sheet + Convocation certification or Provisional certificate (in case the convocation certificate is not available)</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <b>Employment – Last 2 Employment Documents</b>
+                            <ul type="disc">
+                                <li>Resignation acceptance of the current employment (prior to joining emids)</li>
+                                <li>Appointment OR Offer Letter</li>
+                                <li>Service Letter/ Relieving / Experience (All documents, if available else anyone document which clearly calls out the Date of Joining and Last Working Day)</li>
+                                <li>Last 2 months payslips</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <b>ID & Address Proof - Current and Permanent</b>
+                            <ul type="disc">
+                                <li>Passport</li>
+                                <li>PAN Card </li>
+                                <li>Aadhaar card</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <b>Picture</b>
+                            <ul type="disc">
+                                <li>Must be with a white background (ONLY)</li>
+                                <li>Head should take 70-80% of the photo</li>
+                                <li>The picture should be a recent one and have clarity</li>
+                                <li>Size to be uploaded – 120X120 pixels</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <b>References – Where Applicable</b>
+                            <ul type="disc">
+                                <li>Name with designation</li>
+                                <li>Email ID</li>
+                                <li>Working contact numbers</li>
+                            </ul>
+                        </li>
+                    </ol></li>
+                    <li>Letter of Authorisation* – manually signed, scanned and uploaded  (*this document is mandatory)</li>
+                    <li>You can save the form at any stage and come back to continue keying in your inputs, within the stipulated timeline</li>
+                    <li>We strongly urge you to read and verify all the details once again before submitting the form, as your record gets created basis the information submitted. Incorrect details will lead to incorrect BGV and delay in the entire offer and on-boarding process</li>
+                    <li>In case you need any clarification to key in the information, do reach out to <a href="mailto:staffingops@emids.com" style="color: #f38027; font-weight: bold; ">staffingops@emids.com</a> and we would be happy to help</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+<!-- Modal info Pop Up -->
+
+<div class="modal fade" role="dialog" id="infoModal">
+    <div class="modal-dialog" role="document" style="width:950px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="actionHeader">Instructions</h4>
+            </div>
+            <div class="modal-body" style="font-size:14px;">
+                <p style=" text-align: left; font-weight: bold; font-size: 14px;">
+                    Please read the following instructions before proceeding with filling the form. The form will take approx. 25 mins to fill. <i>(Assuming you have all the documents and necessary information handy!)</i>
+                </p>
+                <div style="text-align: left; font-size: 14px; font-style: italic;">
+                    <ol type="1" style="padding:12px;">
+                        <li>All the fields marked with an “Asterix - *” are mandatory and cannot be left blank</li>
+                        <li>The list of documents that are required for you to upload are listed below</li>
+                        <li>All documents must be in original format to scan and upload</li>
+                        <li>The scanned documents should be in a clear and readable format to use for your Background Verification (BGV)</li>
+                        <li>
+                            Documents must be saved in .pdf or .doc or .docx or .png or .jpg or .jpeg format
+                            <ol type="a">
+                                <li>
+                                    <b>Education</b>
+                                    <ul type="disc">
+                                        <li>10th Mark sheet</li>
+                                        <li>12th Mark sheet</li>
+                                        <li>Graduation OR Diploma – Consolidated Mark sheet or semester wise mark sheet + Convocation certification or Provisional certificate (in case the convocation certificate is not available)</li>
+                                        <li>Masters (if applicable) - Consolidated Mark sheet or semester wise mark sheet + Convocation certification or Provisional certificate (in case the convocation certificate is not available)</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>Employment – Last 2 Employment Documents</b>
+                                    <ul type="disc">
+                                        <li>Resignation acceptance of the current employment (prior to joining emids)</li>
+                                        <li>Appointment OR Offer Letter</li>
+                                        <li>Service Letter/ Relieving / Experience (All documents, if available else anyone document which clearly calls out the Date of Joining and Last Working Day)</li>
+                                        <li>Last 2 months payslips</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>ID & Address Proof - Current and Permanent</b>
+                                    <ul type="disc">
+                                        <li>Passport</li>
+                                        <li>PAN Card </li>
+                                        <li>Aadhaar card</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>Picture</b>
+                                    <ul type="disc">
+                                        <li>Must be with a white background (ONLY)</li>
+                                        <li>Head should take 70-80% of the photo</li>
+                                        <li>The picture should be a recent one and have clarity</li>
+                                        <li>Size to be uploaded – 120X120 pixels</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <b>References – Where Applicable</b>
+                                    <ul type="disc">
+                                        <li>Name with designation</li>
+                                        <li>Email ID</li>
+                                        <li>Working contact numbers</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>Letter of Authorisation* – manually signed, scanned and uploaded  (*this document is mandatory)</li>
+                        <li>You can save the form at any stage and come back to continue keying in your inputs, within the stipulated timeline</li>
+                        <li>We strongly urge you to read and verify all the details once again before submitting the form, as your record gets created basis the information submitted. Incorrect details will lead to incorrect BGV and delay in the entire offer and on-boarding process</li>
+                        <li>In case you need any clarification to key in the information, do reach out to <a href="mailto:staffingops@emids.com" style="color: #f38027; font-weight: bold; ">staffingops@emids.com</a> and we would be happy to help</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

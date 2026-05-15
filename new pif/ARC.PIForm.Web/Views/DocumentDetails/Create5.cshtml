@@ -1,0 +1,970 @@
+﻿@using ARC.PIForm.Model.Entities
+@model CandidateDocumentsEntity
+@{
+    ViewBag.Title = "Document Details Form";
+    if (Model != null && Model.EmployeeTypeId == 2)
+    {
+        Layout = "~/Views/Shared/_INSPCLayout.cshtml";
+    }
+}
+
+@section scripts{
+    <script src="https://cdn.jsdelivr.net/jqgrid/4.6.0/i18n/grid.locale-en.js"></script>
+    <script src="https://cdn.jsdelivr.net/jqgrid/4.6.0/jquery.jqGrid.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.0-rc.2/jquery-ui.min.js"></script>
+
+    <script src="~/Scripts/jquery.loading.min.js"></script>
+    <link href="~/Content/loading.min.css" rel="stylesheet" />
+    <script src="~/Scripts/CustomJs/PIF-DocumentDetails.js"></script>
+}
+<style>
+    .underline:hover {
+        text-decoration: underline !important;
+    }
+
+    .width31 {
+        width: 31.5% !important;
+    }
+
+    .width20 {
+        width: 20% !important;
+    }
+</style>
+@using (Html.BeginForm("Create5", "DocumentDetails", FormMethod.Post, new { @id = "SaveDocumnetDetails", enctype = "multipart/form-data" }))
+{
+
+
+    <input id="nagvigateUrl" name="nagvigateUrl" type="hidden" /><div class="content-box">
+        <div class="row">
+            <p class="col-md-12 content-heading">Document Details Form</p>            <br />
+            <p class="col-md-12 h5"><span class="glyphicon glyphicon-hand-right"></span> Please upload documents with extension .pdf or .png or .jpg or .jpeg format </p>
+            <p class="col-md-12 h5"><span class="glyphicon glyphicon-hand-right"></span> Max file upload size at one time is 20MB</p>
+            <p class="col-md-12 h5"><span class="glyphicon glyphicon-hand-right"></span> Only scanned documents are allowed</p>
+        </div>
+        <div class="row col-md-12 text-danger" id="frmValidationMsg"> </div>
+        <div class="row col-md-12 text-danger" id="LOAValidationMsg"></div>
+         <div class="row">
+            <p class="col-md-12 content-sub-heading">Documents</p>
+            <br />
+        </div>
+        <div>
+            <div class="row">
+                <div class="form-group">
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Copy of SSS ID / E1 Form / SSS Employee Static Information Online</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.SSSID_E1FormFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.SSSID_E1Form, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.SSSID_E1Form, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.SSSID_E1Form, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.SSSID_E1FormFilesList != null)
+                            {
+                                foreach (var file in Model.SSSID_E1FormFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label required">Copy of TIN ID / BIR Verification Slip / any valid BIR document showing TIN</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.TINID_BIRFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.TINID_BIR, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.TINID_BIR, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.TINID_BIR, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.TINID_BIRFilesList != null)
+                            {
+                                foreach (var file in Model.TINID_BIRFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Copy of Philhealth ID / any valid PhilHealth document showing PIN</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.PhilhealthIDFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.PhilhealthID, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.PhilhealthID, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.PhilhealthID, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.PhilhealthIDFilesList != null)
+                            {
+                                foreach (var file in Model.PhilhealthIDFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Copy of Pag-IBIG ID / Registration Form / any valid Pag-IBIG document showing Pag-IBIG/HDMF number</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.Pag_IBIGIDFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.Pag_IBIGID, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.Pag_IBIGID, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.Pag_IBIGID, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.Pag_IBIGIDFilesList != null)
+                            {
+                                foreach (var file in Model.Pag_IBIGIDFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">PSA Birth Certificate</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.PSA_Birth_CertificateFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.PSA_Birth_Certificate, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.PSA_Birth_Certificate, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.PSA_Birth_Certificate, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.PSA_Birth_CertificateFilesList != null)
+                            {
+                                foreach (var file in Model.PSA_Birth_CertificateFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">PSA Marriage Certificate (for Married Hires)</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.PSA_Marriage_CertificateFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.PSA_Marriage_Certificate, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.PSA_Marriage_Certificate, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.PSA_Marriage_Certificate, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.PSA_Marriage_CertificateFilesList != null)
+                            {
+                                foreach (var file in Model.PSA_Marriage_CertificateFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">PSA Birth Certificate of Dependent/s</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.PSA_Birth_Certificate_DependentsFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.PSA_Birth_Certificate_Dependents, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.PSA_Birth_Certificate_Dependents, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.PSA_Birth_Certificate_Dependents, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.PSA_Birth_Certificate_DependentsFilesList != null)
+                            {
+                                foreach (var file in Model.PSA_Birth_Certificate_DependentsFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Updated Original Copy of NBI Clearance (valid at least 6 months prior expiration)</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.NBI_ClearanceFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.NBI_Clearance, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.NBI_Clearance, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.NBI_Clearance, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.NBI_ClearanceFilesList != null)
+                            {
+                                foreach (var file in Model.NBI_ClearanceFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Current Year’s Cedula</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.CedulaFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.Cedula, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.Cedula, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.Cedula, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.CedulaFilesList != null)
+                            {
+                                foreach (var file in Model.CedulaFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Validated BIR 1905 Form</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.BIR_1905_FormFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.BIR_1905_Form, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.BIR_1905_Form, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.BIR_1905_Form, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.BIR_1905_FormFilesList != null)
+                            {
+                                foreach (var file in Model.BIR_1905_FormFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">RDO should be the jurisdiction over the employee’s place of residence</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.RDOFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.RDO, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.RDO, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.RDO, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.RDOFilesList != null)
+                            {
+                                foreach (var file in Model.RDOFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Internet Plan Document</label>
+                            <p>(any official documents with plan coverage and address: Internet Plan Document, Statement of Account, Official Receipt)</p>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.Internet_Plan_DocumentFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.Internet_Plan_Document, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.Internet_Plan_Document, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.Internet_Plan_Document, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.Internet_Plan_DocumentFilesList != null)
+                            {
+                                foreach (var file in Model.Internet_Plan_DocumentFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Accomplished Background Check Form with Signature</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.AccomplishedBackgroundCheckFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.AccomplishedBackgroundCheck, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.AccomplishedBackgroundCheck, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.AccomplishedBackgroundCheck, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.AccomplishedBackgroundCheckFilesList != null)
+                            {
+                                foreach (var file in Model.AccomplishedBackgroundCheckFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Updated CV</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.Updated_CVFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.Updated_CV, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.Updated_CV, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.Updated_CV, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.Updated_CVFilesList != null)
+                            {
+                                foreach (var file in Model.Updated_CVFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Transcript of Records (TOR)</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.TORFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.TOR, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.TOR, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.TOR, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.TORFilesList != null)
+                            {
+                                foreach (var file in Model.TORFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Certificate of Graduation or Diploma</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.Graduation_DiplomaFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.Graduation_Diploma, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.Graduation_Diploma, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.Graduation_Diploma, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.Graduation_DiplomaFilesList != null)
+                            {
+                                foreach (var file in Model.Graduation_DiplomaFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <br />
+        </div>
+        <div class="row">
+            <p class="col-md-12 content-sub-heading">Additional Documents</p>
+            <br />
+        </div>
+        <div>
+            <div class="row">
+                <div class="form-group">
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Current Year’s BIR 2316</label>
+                            <p>(For Hires with Previous Employers)</p>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(model => model.BIR_2316, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            @Html.ValidationMessageFor(model => model.BIR_2316, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.BIR_2316FilesList != null)
+                            {
+                                foreach (var file in Model.BIR_2316FilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label required">Certificate of Employment (Latest Employer)</label>
+                        </div>
+                        <div class="col-md-3">
+                            @if (Model.Certificate_EmploymentFilesList.Count == 0)
+                            {
+                                @Html.TextBoxFor(model => model.Certificate_Employment, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck" })
+                                @Html.ValidationMessageFor(model => model.Certificate_Employment, "", new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(model => model.Certificate_Employment, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.Certificate_EmploymentFilesList != null)
+                            {
+                                foreach (var file in Model.Certificate_EmploymentFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <br />
+                        <div class="col-md-3">
+                            <label class="control-label">Primary Location Document(Driver's License)</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(model => model.DriverLicenseFiles, "", new { @type = "file", @class = "extensioncheck PhotoPixelCheck", @data_val = false })
+                            @Html.ValidationMessageFor(model => model.DriverLicenseFiles, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-6">
+
+                            @if (Model.DriverLicenseFilesList != null)
+                            {
+                                foreach (var file in Model.DriverLicenseFilesList)
+                                {
+                                    int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                    string fileName;
+                                    if (count > 60)
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 60) + "...";
+                                    }
+                                    else
+                                    {
+                                        fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                    }
+                                    <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                    <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                                    @*<a href="#" onclick="location.href='@Url.Action("DownloadFile", "DocumentDetails")?filename='+@file +'" target="_blank">@file</a>*@
+
+
+                                }
+                            }
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <br />
+        </div>
+    </div>
+
+    <div class="content-box">
+        <div class="row">
+            <div class="col-md-6">
+
+                <input type="button" value="Save" name="btnClick" id="" class="btn btn-submit documentsubmit" />
+            </div>
+            <div class="col-md-6" style="text-align: right">
+                <input type="submit" value="Previous" name="btnClick" class="btn btn-nav" id="btnNavPrevious" />
+                <input type="button" value="Next" name="btnClick" class="btn btn-nav documentsubmit" id="btnNavNext" />
+            </div>
+        </div>
+    </div>
+
+}
+
+<!-- WriteUp  form popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="WriteUpForm-modal" data-keyboard="false" data-backdrop="static">
+</div>
+
+<!-- Employment documents upload popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="EmploymentDocuments-modal" data-keyboard="false" data-backdrop="static">
+</div>
+
+<!--save popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="SaveWriteUpModal" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Message</h4>
+            </div>
+            <div class="modal-body">
+                <p> Record saved successfully. </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Employement success message popup -->
+<div class="modal fade" role="dialog" id="SaveEmploymentDocumentModal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close getEmpDoc" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Message</h4>
+            </div>
+            <div class="modal-body">
+                <p> Record saved successfully. </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary getEmpDoc" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).on("click", ".getEmpDoc", function () {
+        $("#SaveEmploymentDocumentModal").modal("hide");
+        $(".modal-backdrop").remove();
+        //$(".SaveEmploymentDocumentModal").removeClass("modal-backdrop");
+        $("#EmploymentDocuments-modal").modal("hide");
+        AjaxCall.init("/DocumentDetails/GetEmploymentDocuments");
+        var data = AjaxCall.getData();
+        $("#idEmployementDetails").html(data);
+    })
+    //function getEmploymentDocuments() {
+    //    debugger
+    //    $("#SaveEmploymentDocumentModal").modal("hide");
+    //    $(".modal-backdrop").remove();
+    //    //$(".SaveEmploymentDocumentModal").removeClass("modal-backdrop");
+    //    $("#EmploymentDocuments-modal").modal("hide");
+    //    AjaxCall.init("/DocumentDetails/GetEmploymentDocuments");
+    //    var data = AjaxCall.getData();
+    //    $("#idEmployementDetails").html(data);
+    //    //$("#response-message-modal").modal("hide");
+    //}
+</script>

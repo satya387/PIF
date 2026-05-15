@@ -1,0 +1,62 @@
+﻿@model ARC.PIForm.Model.Entities.TrainingsEntity
+@{
+    ViewBag.Title = "_CreateEductionDetails";
+    Layout = null;
+}
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+<div class="modal-dialog" role="document" style="width: 350px;">
+    <div class="modal-content" id="education-details-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="eduction-poup-title">
+                @ViewBag.ModalTitle
+            </h4>
+        </div>
+        @using (Html.BeginForm("CreateTraining", "EducationDetails", FormMethod.Post, new { @class = "form-horizontal" }))
+        {
+            @Html.HiddenFor(model => model.CandidateTrainingId)
+            <div class="modal-body">
+                <div class="col-md-12">
+                    <label class="control-label required">Institute / Organization Name</label>
+                    @Html.TextBoxFor(m => m.InstituteName, new {@class="form-control" })
+                    @Html.ValidationMessageFor(m=>m.InstituteName)
+                </div>
+                <div class="col-md-12">
+                    <label class="control-label required">Course / Certifications</label>
+                    @Html.TextBoxFor(m => m.TrainingsAttended, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.TrainingsAttended)
+                </div>
+                <div class="col-md-12">
+                    <label class="control-label required">	Institute / Organization Location</label>
+                    @Html.TextBoxFor(m => m.Institute, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Institute)
+                </div>
+                <div class="col-md-12">
+                    <label class="control-label required">Dates Attended</label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.TrainingFromDate, new { @class = "form-control trainingStartDate datepicker", @placeholder = "From Date" })
+                            @Html.ValidationMessageFor(m => m.TrainingFromDate)
+                        </div>
+                        <div class="col-md-6">
+                            @Html.TextBoxFor(m => m.TrainingToDate, new { @class = "form-control trainingEndDate datepicker", @placeholder = "To Date" })
+                            @Html.ValidationMessageFor(m => m.TrainingToDate)
+                        </div>
+                    </div>
+                </div>
+                @*<div class="col-md-12">
+                    <label class="control-label">Certifications (If Any)</label>
+                    @Html.TextAreaFor(m => m.Certifications, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Certifications)
+                </div>*@
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-submit">Save</button>
+                <button type="button" class="btn btn-nav" data-dismiss="modal">Cancel</button>
+            </div>
+        }
+
+    </div>
+</div>

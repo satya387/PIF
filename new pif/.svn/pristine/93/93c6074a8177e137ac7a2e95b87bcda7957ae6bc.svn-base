@@ -1,0 +1,236 @@
+﻿@using System.Web.UI.WebControls
+@model ARC.PIForm.Model.Entities.EducationalDetailsEntity
+
+@{
+    ViewBag.Title = "Educational Details Form";
+}
+
+
+<div class="content-box">
+    <div class="row">
+        <p class="col-md-12 content-heading">EDUCATIONAL DETAILS</p>
+    </div>
+    <div class="row">     
+        <h5 class="col-md-12"> <span class="glyphicon glyphicon-hand-right"></span> Please enter all your educational details starting from your Highest degree to 10th.</h5>
+        <h5 class="col-md-12"> <span class="glyphicon glyphicon-hand-right"></span> All Education details are mandatory.</h5>
+    </div>
+
+    <div class="row">
+        <p class="col-md-10 content-sub-heading">Course/Degree</p>
+        <p class="col-md-2" style="text-align:right">
+            <a href="javascript:void(0)" onclick="getEductaionDetails(0)" title="add education details">
+                <i class="glyphicon glyphicon-plus"></i>
+                Add
+            </a>
+        </p>
+    </div>
+    <div class="row">
+        @if (Model.EducationEntities != null)
+        {
+            <label class="col-md-4" style="color: #015a82;font-size: 15px;">Highest qualification: @(string.IsNullOrEmpty(Model.EducationEntities[0].Course) == true ? "NA" : Model.EducationEntities[0].Course)</label>
+        }
+        else
+        {
+            <label class="col-md-4" style="color: #015a82;font-size: 15px;">Highest qualification: NA</label>
+        }
+    </div>
+
+    <div class="row">
+        <div class="educationDetails">
+            @if (Model != null && Model.EducationEntities != null)
+            {
+                foreach (var eduction in Model.EducationEntities)
+                {
+                    <div class="eductionSection col-md-12">
+                        <div class="accordion">
+                            <div class="panel-title">  @eduction.Course - @eduction.Specialization</div>
+                            <div class="accordian-edit">
+                                <a href="javascript:void(0)" title="edit education details" class="action-btn" onclick="getEductaionDetails(@eduction.CandidateEducationDetailsId)">
+                                    <i class="glyphicon glyphicon-pencil"></i>
+                                </a>
+                                <a href="javascript:void(0)" class="action-btn" title="delete education details" onclick="showDeleteEducationConfirmPopup(@eduction.CandidateEducationDetailsId)">
+                                    <i class="glyphicon glyphicon-remove"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="education-panel">
+                            <div class="row">
+                                @*<div class="col-md-2 right-align"> <label>Registration Number:</label></div>
+                                <div class="col-md-4">
+                                    <p class="panel-data">@eduction.RegistrationNumber</p>
+                                </div>*@
+                                <div class="col-md-2 right-align"> <label>Course Duration:</label></div>
+                                <div class="col-md-4">
+                                    <p class="panel-data">
+                                        @eduction.CourseStartDate - @(eduction.CourseEndDate == null ? "Not Specified" : @eduction.CourseEndDate)
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-2 right-align"> <label>Name & Address of University/Board:</label></div>
+                                <div class="col-md-4">
+                                    <p class="panel-data">@eduction.UniversityName</p>
+                                    <p class="panel-data">@eduction.UniversityAddress</p>
+                                    
+                                </div>
+                                <div class="col-md-2 right-align"> <label>Name & Address of Institute/College:</label></div>
+                                <div class="col-md-4">
+                                    <p class="panel-data">@eduction.CollegeName</p>
+                                    <p class="panel-data">@eduction.CollegeAddress</p>
+                                    
+                                </div>
+                            </div>
+                            @*<div class="row">
+                                <div class="col-md-2 right-align"> <label>Contact Number (University/Board):</label></div>
+                                <div>
+                                <div class="col-md-4">
+                                    <p class="panel-data"><br /> @eduction.UniversityContactNumber</p>
+                                </div>
+                                </div>
+                                <div class="col-md-2 right-align"> <label>Contact number (Institution/College):</label></div>
+                                <div class="col-md-4">
+                                    <p class="panel-data"><br /> @eduction.CollegeContact</p>
+                                </div>
+                            </div>*@
+                        </div>
+                    </div>
+
+                }
+            }
+            else
+            {
+                <div class="col-md-12">No records found.</div>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <br />
+        <p class="col-md-10 content-sub-heading">Training(s) Attended</p>
+        <p class="col-md-2" style="text-align:right">
+            <a href="javascript:void(0)" onclick="getTrainingDetails(0)" title="add training details">
+                <i class="glyphicon glyphicon-plus"></i>Add
+            </a>
+        </p>
+    </div>
+    <div class="row">
+        <div class="trainingDetails">
+            @if (Model != null && Model.Trainings != null)
+            {
+                foreach (var training in Model.Trainings)
+                {
+                    <div class="trainingSection col-md-12">
+                        <div class="accordion">
+                            <div class="panel-title">
+                                @training.TrainingsAttended
+                            </div>
+                            <div class="accordian-edit">
+                                <a href="javascript:void(0)" title="edit training details" onclick="getTrainingDetails(@training.CandidateTrainingId)" class="action-btn">
+                                    <i class="glyphicon glyphicon-pencil"></i>
+                                </a>
+                                <a href="javascript:void(0)" class="action-btn" title="delete training details" onclick="showDeleteTrainingConfirmPopup(@training.CandidateTrainingId)">
+                                    <i class="glyphicon glyphicon-remove"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="training-panel">
+                            <div class="row">
+                                <div class="col-md-3 right-align"><label>Institute / Organization Name:</label></div>
+                                <div class="col-md-4">@training.InstituteName</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 right-align"> <label>Institute / Organization Location:</label></div>
+                                <div class="col-md-4"> @training.Institute</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 right-align"> <label>Training Duration:</label></div>
+                                <div class="col-md-4"> @training.TrainingFromDate -  @(training.TrainingToDate == null ? "Not Specified" : training.TrainingToDate)  </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3 right-align"> <label>	Certifications (If Any):</label></div>
+                                <div class="col-md-4"> @training.Certifications </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-md-12">No records found.</div>
+            }
+        </div>
+
+    </div>
+</div>
+
+<div class="content-box">
+    <div class="row">
+        <div class="col-md-12" style="text-align:right">
+            @Html.ActionLink("Previous", "Create", "ContactInfo", null, new { @class = "btn btn-nav" })
+            @Html.ActionLink("Next", "Create", "PreviousEmployment", null, new { @class = "btn btn-nav" })
+            @*<input type="submit" value="Previous" name="btnClick" class="btn btn-nav" />
+                <input type="submit" value="Next" name="btnClick" class="btn btn-nav" />*@
+        </div>
+    </div>
+</div>
+
+
+<!-- education details popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="education-modal" data-keyboard="false" data-backdrop="static">
+</div>
+
+
+<!-- training details popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="training-modal" data-keyboard="false" data-backdrop="static">
+
+</div>
+
+<!-- education delete confirm popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="education-delete-confirm" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="actionHeader">Confirm</h4>
+            </div>
+            <div class="modal-body" style="font-size:14px">
+                Are you sure want to delete education details?
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" class="btn btn-primary" id="btnDeleteEducation" educationid="">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" >Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- training delete confirm popup-->
+<div class="modal fade" tabindex="-1" role="dialog" id="training-delete-confirm" data-keyboard="false" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="actionHeader">Confirm</h4>
+            </div>
+            <div class="modal-body" style="font-size:14px">
+                Are you sure want to delete training details?
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" class="btn btn-primary" id="btnDeleteTraining" trainingid="">Delete</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section scripts{
+    <script src="~/Scripts/CustomJs/PIF-EducationDetrails.js"></script>
+    <script src="~/Scripts/jquery.loading.min.js"></script>
+    <link href="~/Content/loading.min.css" rel="stylesheet" />
+}

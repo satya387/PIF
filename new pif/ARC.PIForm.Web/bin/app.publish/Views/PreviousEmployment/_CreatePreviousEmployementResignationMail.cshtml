@@ -1,0 +1,189 @@
+﻿@model ARC.PIForm.Model.Entities.PreviousEmploymentEntity
+@{
+    ViewBag.Title = "_CreatePreviousEmployementResignationMail";
+    Layout = null;
+}
+
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<style>
+    a[target='_blank'] + a {
+        min-width: 31px;
+    }
+</style>
+<div class="modal-dialog" role="document" style="width: 750px;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title">Add Previous Employment Resignation/Letter Mail</h4>
+        </div>
+        @using (Html.BeginForm("CreatePreviousEmployMentResignationMail", "PreviousEmployment", FormMethod.Post, new { @class = "form-horizontal", @id = "frm-employeementDetailsResignationMail", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(model => model.CandidateEmploymentDetailsId, new { @id = "hdnPreviousEmployeementIds" })
+            @*<div>
+                <label>Note: Please upload documents which specifies DOJ, LWD and Designation</label>
+            </div>*@
+            <div class="row">
+                <div class="col-md-6 required" style="padding-left:30px;"><label>Upload the resignation mail/letter</label></div>
+            </div>
+            <div class="row">
+                @*<div class="col-md-3">
+                    <label data-toggle="tooltip" title="Appointment Letter/Relieving Letter/Resignation Acceptance/Service Letter/Salary Slip">Document</label>
+                </div>*@
+                <div class="col-md-6" style="padding-left:30px;">
+                   
+                    @Html.TextBoxFor(model => model.ResignationAcceptanceLetter, "", new { @type = "file", @multiple = "multiple", @class = "extensioncheck PhotoPixelCheck" })
+                    @Html.ValidationMessageFor(model => model.ResignationAcceptanceLetter, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6" style="margin-top: -4px; padding-left: 89px; padding-right: 0;">
+                    @if (Model != null)
+                    {
+                        if (Model.ResignationAcceptanceFileList != null)
+                        {
+                            foreach (var file in Model.ResignationAcceptanceFileList)
+                            {
+                                int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                string fileName;
+                                if (count > 35)
+                                {
+                                    fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 35) + "...";
+                                }
+                                else
+                                {
+                                    fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                }
+                                <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                            }
+                        }
+
+                        @*if (Model.ResignationAcceptanceFileList != null)
+                        {
+                            foreach (var file in Model.ResignationAcceptanceFileList)
+                            {
+                                int count = file.FileName.Substring(@file.FileName.IndexOf('_')).Length;
+                                string fileName;
+                                if (count > 35)
+                                {
+                                    fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1, 35) + "...";
+                                }
+                                else
+                                {
+                                    fileName = file.FileName.Substring(@file.FileName.IndexOf('_') + 1);
+                                }
+                                <a href="/DocumentDetails/DownloadFile/?filename=@file.FileName&filepath=@file.FilePath" target="_blank">@fileName</a>
+                                <a href="/DocumentDetails/DeleteFile/?filename=@file.FileName&filepath=@file.FilePath" class="btn">X</a><br />
+                            }
+                        }*@
+
+                    }
+                </div>
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-submit" id="btnSubmitPreviousEmploymentDetailsResignationMail">Save</button>
+                <button type="button" class="btn btn-nav" data-dismiss="modal">Cancel</button>
+            </div>
+        }
+    </div>
+</div>
+<script type="text/javascript">
+    var isRequiredFlag = true;
+    var pixelNotValidCount = 0;
+    $("input:file").change(function () {
+        debugger
+        isRequiredFlag = true
+        $(this).next().text('');
+        $("#frmValidationMsg").text("");
+        if ($(this).hasClass("extensioncheck")) {
+            //$(this).next().text("");
+            var files = $(this)[0].files;
+            if (files.length > 0) {
+                for (var i = 0; i < files.length; i++) {
+                    //var ext = $(this).val().split('.').pop().toLowerCase();
+                    var fileName = files[i].name;
+                    if (fileName.indexOf('&') >= 0 || fileName.indexOf('#') >= 0 || fileName.indexOf('%') >= 0 || fileName.indexOf('*') >= 0 || fileName.indexOf(':') >= 0 || fileName.indexOf('<') >= 0 || fileName.indexOf('>') >= 0 || fileName.indexOf('?') >= 0 || fileName.indexOf('/') >= 0 || fileName.indexOf('|') >= 0) {
+                        isRequiredFlag = false;
+                        $(this).next().text("File name should not contain special character.");
+                    }
+                    var ext = files[i].name.split('.').pop().toLowerCase();
+                    if ($.inArray(ext, ['pdf', 'doc', 'docx', 'png', 'jpg', 'jpeg']) == -1) {
+                        isRequiredFlag = false;
+                        if (isRequiredFlag == false) {
+
+                            $(this).next().text("Please upload valid file types");
+                        }
+                    }
+                }
+            }
+
+        }
+        if ($(this).hasClass("extensionphotocheck")) {
+            //$(this).next().text("");
+            var files = $(this)[0].files;
+            if (files.length > 0) {
+                for (var i = 0; i < files.length; i++) {
+                    //var ext = $(this).val().split('.').pop().toLowerCase();
+                    var fileName = files[i].name;
+                    if (fileName.indexOf('&') >= 0 || fileName.indexOf('#') >= 0 || fileName.indexOf('%') >= 0 || fileName.indexOf('*') >= 0 || fileName.indexOf(':') >= 0 || fileName.indexOf('<') >= 0 || fileName.indexOf('>') >= 0 || fileName.indexOf('?') >= 0 || fileName.indexOf('/') >= 0 || fileName.indexOf('|') >= 0) {
+                        isRequiredFlag = false;
+                        $(this).next().text("File name should not contain special character.");
+                    }
+                    var ext = files[i].name.split('.').pop().toLowerCase();
+                    if ($.inArray(ext, ['png', 'jpg', 'jpeg']) == -1) {
+                        isRequiredFlag = false;
+                        if (isRequiredFlag == false) {
+
+                            $(this).next().text("Please upload valid file types");
+                        }
+                    }
+                }
+            }
+        }
+        if ($(this).hasClass("PhotoPixelCheck")) {
+            debugger
+            var currentObj = $(this);
+            var minHeight = 540;
+            var minWidth = 360;
+            var files = $(this)[0].files;
+            if (files.length > 0) {
+                for (var i = 0; i < files.length; i++) {
+                    //var height = files[i].naturalWidth;
+                    var ext = files[i].name.split('.').pop().toLowerCase();
+                    if ($.inArray(ext, ['pdf', 'doc', 'docx']) == -1) {
+
+                        var reader = new FileReader();
+                        reader.readAsDataURL(files[i]);
+                        reader.onload = function (e) {
+                            debugger;
+                            var image = new Image();
+                            image.src = e.target.result;
+                            image.onload = function () {
+                                debugger;
+                                var height = this.naturalHeight;
+                                var width = this.naturalWidth;
+                                if (height < minHeight || width < minWidth) {
+                                    isRequiredFlag = false;
+                                    currentObj.next().text("Please upload picture with greater than 360 X 540 pixels");
+                                }
+                                else if (files[0].size < 20000) {
+                                    isRequiredFlag = false;
+                                    currentObj.next().text("Please upload picture with greater than 20KB");
+                                }
+                                else {
+                                    currentObj.attr("isValid", true);
+                                }
+                            }
+
+                        }
+                    }
+                }
+            }
+
+        }
+    });
+    $(document).ready(function () {
+        $(".datepicker").attr('readonly', 'readonly');
+    })
+
+</script>

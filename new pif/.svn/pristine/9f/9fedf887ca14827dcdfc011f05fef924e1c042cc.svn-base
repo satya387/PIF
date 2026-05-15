@@ -1,0 +1,99 @@
+﻿function getReferencesDetails(referenceId) {
+    AjaxCall.init("/References/CreateReferences", { 'referenceId': referenceId });
+    var data = AjaxCall.getData();
+    $("#references-modal").html(data);
+    $("#references-modal").modal();
+    loadDefaultScripts();
+}
+
+function showDeleteReferencesConfirmPopup(referenceId) {
+    $("#references-delete-confirm").modal();
+    $("#btnDeleteReferences").attr("referenceid", referenceId);
+}
+
+$(document).on("click", "#btnDeleteReferences", function () {
+    deleteReferencesDetails($(this).attr("referenceid"))
+});
+
+function deleteReferencesDetails(referenceId) {
+    AjaxCall.init("/References/DeleteReferences", { 'referenceId': referenceId });
+    var data = AjaxCall.getData();
+    window.location.href = "/References/Create";
+}
+
+$(document).on("keyup", "#reference1", function () {
+    $("#reference2").val($(this).val());
+});
+
+var dateFormat="MM/dd/yyyy"
+durationOfAssociaetionManagerFrom = $(".durationOfAssociationManagerFromDate")
+    .datepicker({
+        changeMonth: true,
+        changeYear: true,
+        yearRange: "-80:+20",
+        maxDate: "+0d",
+        onClose: function () {
+        }
+    })
+.on("change", function () {
+    durationOfAssociaetionManagerTo.datepicker("option", "minDate", $(this).val());
+})
+
+var dateFormat = "MM/dd/yyyy"
+durationOfAssociaetionManagerTo = $(".durationOfAssociationManagerToDate")
+    .datepicker({
+        changeMonth: true,
+        changeYear: true,
+        yearRange: "-80:+20",
+        onClose: function () {
+        }
+    })
+.on("change", function () {
+    durationOfAssociaetionManagerFrom.datepicker("option", "minDate", $(this).val());
+})
+
+var dateFormat = "MM/dd/yyyy"
+durationOfAssociaetionEmployeeFrom = $(".durationOfAssociationEmployeeFromDate")
+    .datepicker({
+        changeMonth: true,
+        changeYear: true,
+        yearRange: "-80:+20",
+        maxDate: "+0d",
+        onClose: function () {
+        }
+    })
+.on("change", function () {
+    durationOfAssociaetionEmployeeTo.datepicker("option", "minDate", $(this).val());
+})
+
+var dateFormat = "MM/dd/yyyy"
+durationOfAssociaetionEmployeeTo = $(".durationOfAssociationEmployeeToDate")
+    .datepicker({
+        changeMonth: true,
+        changeYear: true,
+        yearRange: "-80:+20",
+        onClose: function () {
+        }
+    })
+.on("change", function () {
+    durationOfAssociaetionEmployeeFrom.datepicker("option", "minDate", $(this).val());
+})
+$(document).on("click", "#referenceOrg", function () {
+    validateOrgDdl();
+})
+$(document).on("click", "#validateOrgName", function () {
+    validateOrgDdl();
+})
+
+function validateOrgDdl() {
+    if ($('#referenceOrg > option').length < 2) {
+        $("#errMsgReference").show();
+        $("#errMsgReference").fadeOut(7000);
+    } else {
+        $("#errMsgReference").hide();
+    }
+}
+$(document).ready(function () {
+    $(".datepicker").attr('readonly', 'readonly');
+    $(".datepicker").css("background-color", "#ffff")
+})
